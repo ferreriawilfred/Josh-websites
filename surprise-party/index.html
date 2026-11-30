@@ -3,186 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're Invited! 🎉</title>
+<title>Surprise Party Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Layout: one centred stage, a single envelope on a dark tabletop. */
   :root{
-    --bg1:#2b1055; --bg2:#7597de;
-    --paper:#fff8ec; --flap:#f3dcb0; --flap-dark:#e6c88e;
-    --accent:#ff4d8d; --accent-dark:#d62f6f;
+    --ink:#0d111c; --ink-2:#1c2438;
+    --ivory:#f3ead7; --ivory-2:#e8dcc2; --ivory-3:#efe4cd;
+    --liner:#5e1a27; --liner-2:#451320;
+    --gold:#c9a55a; --gold-soft:#e2cb93;
+    --seal:#7a1c2a; --seal-hi:#a02a3b;
+    --text-dark:#4a3a24;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+    --ease-out:cubic-bezier(.22,.8,.24,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
-    background:radial-gradient(circle at 20% 20%,var(--bg2),var(--bg1) 70%);
-    color:#fff;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;text-align:center;
+    font-family:var(--sans);color:var(--ivory);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 38%,var(--ink-2) 0%,var(--ink) 72%);
   }
-  .stage{display:flex;flex-direction:column;align-items:center;gap:28px;padding:16px;width:100%}
-  h1{font-size:clamp(1.4rem,5vw,2.2rem);text-shadow:0 2px 8px rgba(0,0,0,.3);
-     animation:fadeDown .8s ease both}
-  .hint{opacity:.85;font-size:1rem;transition:opacity .4s}
+  /* fine paper-grain over the whole scene */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  }
+
+  .stage{
+    display:flex;flex-direction:column;align-items:center;gap:clamp(22px,5vh,40px);
+    padding-inline:max(16px,env(safe-area-inset-left,0px));width:100%;
+  }
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);
+    text-align:center;animation:fadeUp 1.2s var(--ease-out) .2s backwards;
+  }
+  .eyebrow,.title{transition:opacity .6s ease}
+  .stage.opened .eyebrow,.stage.opened .title{opacity:0}
+  .title{
+    font-family:var(--serif);font-weight:500;font-style:italic;text-align:center;text-wrap:balance;
+    font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;margin-top:-12px;
+    animation:fadeUp 1.2s var(--ease-out) .35s backwards;
+  }
 
   /* ---------- Envelope ---------- */
+  .scene{perspective:1400px;width:min(380px,86vw)}
   .envelope{
-    position:relative;width:min(340px,80vw);aspect-ratio:1.5;
-    animation:pop .8s cubic-bezier(.2,1.4,.4,1) both, floaty 3s ease-in-out .8s infinite;
-    filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));
+    position:relative;width:100%;aspect-ratio:1.45;
+    transform-style:preserve-3d;
+    animation:drop 1.3s var(--ease-out) .5s both;
   }
-  .envelope.open{animation:none}
-  .back{position:absolute;inset:0;background:var(--flap-dark);border-radius:8px}
-  .letter{
-    position:absolute;left:8%;right:8%;bottom:6%;height:70%;
-    background:var(--paper);border-radius:6px;
-    display:flex;align-items:center;justify-content:center;
-    color:#7a4b1f;font-weight:bold;font-size:1.1rem;
-    transition:transform .8s ease .45s;z-index:1;
+  .envelope:not(.open){animation:drop 1.3s var(--ease-out) .5s both, idle 6s ease-in-out 1.8s infinite}
+  /* soft contact shadow on the table */
+  .envelope::after{
+    content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:34px;z-index:-1;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);
+    filter:blur(6px);transition:opacity 1s ease;
   }
-  .front{
-    position:absolute;inset:0;z-index:2;border-radius:8px;
+  .envelope.open::after{opacity:.5}
+
+  .env-back{
+    position:absolute;inset:0;z-index:0;border-radius:3px;
     background:
-      linear-gradient(to top right,transparent 49.5%,var(--flap) 50%) left/50% 100% no-repeat,
-      linear-gradient(to top left,transparent 49.5%,var(--flap) 50%) right/50% 100% no-repeat;
-    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
-    background-color:var(--flap);
+      repeating-linear-gradient(45deg,rgba(201,165,90,.09) 0 2px,transparent 2px 10px),
+      linear-gradient(var(--liner),var(--liner-2));
   }
+  .letter{
+    position:absolute;left:6%;right:6%;bottom:5%;height:86%;z-index:2;border-radius:2px;
+    background:linear-gradient(#fbf5e8,#f0e6cf);
+    box-shadow:0 1px 3px rgba(0,0,0,.3);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding-top:9%;
+    color:var(--text-dark);font-family:var(--serif);text-align:center;
+    transition:transform 1.15s cubic-bezier(.5,.05,.25,1) 1.15s;
+  }
+  .letter small{font-family:var(--sans);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#8a7343}
+  .letter b{font-weight:500;font-style:italic;font-size:1.5rem}
+  .letter::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,165,90,.7);pointer-events:none}
+  .envelope.open .letter{transform:translateY(-62%)}
+
+  .pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .pocket i{position:absolute;inset:0;display:block}
+  .pocket .p-left{clip-path:polygon(0 0,50% 55%,0 100%);background:linear-gradient(100deg,#eadfc5,#e4d8bb)}
+  .pocket .p-right{clip-path:polygon(100% 0,50% 55%,100% 100%);background:linear-gradient(260deg,#eadfc5,#e1d4b6)}
+  .pocket .p-bottom{clip-path:polygon(0 100%,50% 53%,100% 100%);background:linear-gradient(180deg,#f1e7d0,#ebe0c6)}
+
   .flap{
-    position:absolute;left:0;right:0;top:0;height:55%;z-index:3;
-    background:var(--flap);transform-origin:top;
-    clip-path:polygon(0 0,100% 0,50% 100%);
-    transition:transform .6s ease, z-index 0s .3s;
+    position:absolute;left:0;right:0;top:0;height:55%;z-index:4;
+    transform-origin:50% 0;transform-style:preserve-3d;
+    transition:transform .95s cubic-bezier(.45,.05,.3,1) .4s, z-index 0s .85s;
   }
-  .envelope.open .flap{transform:rotateX(180deg);z-index:0}
-  .envelope.open .letter{transform:translateY(-55%)}
+  .flap .face{
+    position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;
+  }
+  .flap .outer{background:linear-gradient(170deg,#f6eedb,var(--ivory-2))}
+  .flap .inner{transform:rotateX(180deg);background:linear-gradient(var(--liner-2),var(--liner))}
+  .envelope.open .flap{transform:rotateX(180deg);z-index:1}
+
   .seal{
-    position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:4;
-    width:46px;height:46px;border-radius:50%;background:var(--accent);
-    display:grid;place-items:center;font-size:1.4rem;
-    box-shadow:0 3px 6px rgba(0,0,0,.35);transition:opacity .3s;
+    position:absolute;left:50%;top:55%;z-index:5;width:19%;aspect-ratio:1;
+    transform:translate(-50%,-50%);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;
+    background:radial-gradient(circle at 35% 30%,var(--seal-hi),var(--seal) 55%,#4f0f1a);
+    box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.18);
+    display:grid;place-items:center;
+    font-family:var(--serif);font-weight:600;font-size:clamp(1rem,4.6vw,1.45rem);color:rgba(60,5,15,.85);
+    text-shadow:0 1px 0 rgba(255,255,255,.22);
+    transition:transform .5s ease,opacity .35s ease .12s;
   }
-  .envelope.open .seal{opacity:0}
+  .seal::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(60,5,15,.4)}
+  .envelope.open .seal{opacity:0;transform:translate(-50%,-42%) scale(.88) rotate(-10deg)}
 
   /* ---------- Button ---------- */
-  button.open-btn{
-    font:inherit;font-size:1.15rem;font-weight:bold;color:#fff;cursor:pointer;
-    background:var(--accent);border:0;border-radius:999px;padding:14px 34px;
-    box-shadow:0 6px 0 var(--accent-dark),0 10px 20px rgba(0,0,0,.3);
-    transition:transform .1s,box-shadow .1s,opacity .4s;
-    animation:pulse 1.6s ease-in-out infinite;
+  .open-btn{
+    font:inherit;font-weight:500;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--gold-soft);background:transparent;cursor:pointer;
+    border:1px solid var(--gold);padding:15px 34px;border-radius:1px;
+    transition:background .3s,color .3s,opacity .5s,transform .5s;
+    animation:fadeUp 1.2s var(--ease-out) 1.4s backwards;
   }
-  button.open-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accent-dark)}
-  .gone{opacity:0;pointer-events:none}
+  .open-btn:hover,.open-btn:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+  .open-btn:focus-visible{box-shadow:0 0 0 3px rgba(201,165,90,.4)}
+  .open-btn.gone{opacity:0;pointer-events:none;transform:translateY(8px)}
 
-  /* ---------- Image reveal ---------- */
+  /* ---------- Invitation reveal ---------- */
   .reveal{
-    position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
-    background:rgba(10,5,30,.8);padding:16px;
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    padding:max(16px,env(safe-area-inset-top,0px)) 16px;
+    background:rgba(8,10,18,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;
   }
-  .reveal.show{display:flex}
+  .reveal.show{opacity:1;visibility:visible;transition:opacity .9s ease}
   .card{
-    background:var(--paper);padding:12px 12px 18px;border-radius:12px;max-width:min(560px,94vw);
-    max-height:94vh;box-shadow:0 20px 60px rgba(0,0,0,.6);
-    animation:zoomIn .7s cubic-bezier(.2,1.3,.4,1) both;color:#7a4b1f;
+    max-width:min(520px,92vw);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:14px;
+    transform:translateY(34vh) scale(.5) rotate(-1.5deg);
+    transition:transform 1.3s var(--ease-out);
   }
-  .card img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
-  .card p{margin-top:10px;font-weight:bold}
+  .reveal.show .card{transform:none}
+  .card img{
+    display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:2px;
+    box-shadow:0 30px 70px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.4);
+  }
+  .card p{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ivory-2);text-align:center}
   .close{
-    margin-top:10px;font:inherit;border:0;background:none;color:#7a4b1f;
-    text-decoration:underline;cursor:pointer
+    font:inherit;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+    background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:4px 2px;
   }
+  .close:hover,.close:focus-visible{border-bottom-color:var(--gold);outline:none}
 
-  /* confetti */
-  .confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none;
-    animation:fall linear forwards}
-
-  @keyframes pop{from{transform:scale(0) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-  @keyframes floaty{50%{transform:translateY(-10px)}}
-  @keyframes pulse{50%{transform:scale(1.06)}}
-  @keyframes fadeDown{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
-  @keyframes zoomIn{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
-  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+  @keyframes drop{
+    0%{transform:translateY(-70px) rotate(-3deg) scale(.96);opacity:0}
+    55%{opacity:1}
+    75%{transform:translateY(5px) rotate(.4deg)}
+    100%{transform:none;opacity:1}
+  }
+  @keyframes idle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.3deg)}}
+  @keyframes fadeUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){*,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
-  <main class="stage">
-    <h1>🤫 A secret 60th birthday message…</h1>
+  <main class="stage" id="stage">
+    <p class="eyebrow">A private invitation</p>
+    <h1 class="title">Something has been arranged for you to attend</h1>
 
-    <div class="envelope" id="envelope" aria-hidden="true">
-      <div class="back"></div>
-      <div class="letter">You're invited! 🎈</div>
-      <div class="front"></div>
-      <div class="flap"></div>
-      <div class="seal">💌</div>
+    <div class="scene">
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="letter"><small>You are invited</small><b>Sixty</b></div>
+        <div class="pocket"><i class="p-left"></i><i class="p-right"></i><i class="p-bottom"></i></div>
+        <div class="flap"><div class="face outer"></div><div class="face inner"></div></div>
+        <div class="seal">60</div>
+      </div>
     </div>
 
-    <button class="open-btn" id="openBtn">Open Invitation</button>
-    <p class="hint" id="hint">Shhh… don't tell anyone!</p>
+    <button class="open-btn" id="openBtn" type="button">Open Invitation</button>
   </main>
 
-  <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Party invitation">
+  <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Surprise party invitation">
     <div class="card">
-      <!-- 👉 Replace invitation.jpg with your own invitation image (same folder) -->
-      <img id="invite" src="invitation.jpg" alt="60th birthday surprise party invitation"
-           onerror="this.onerror=null;this.src=placeholder()">
-      <p>Happy 60th! 🎉 Remember — it's a surprise!</p>
-      <button class="close" id="closeBtn">Close</button>
+      <!-- Replace invitation.jpg (same folder) with your own invitation image -->
+      <img id="invite" alt="60th birthday surprise party invitation">
+      <p>Please keep it a secret.</p>
+      <button class="close" id="closeBtn" type="button">Close</button>
     </div>
   </div>
 
 <script>
-  // Fallback image shown until you add invitation.jpg
+  // Fallback invitation shown until invitation.jpg is added
   function placeholder(){
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ff9ec4"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
-      <rect width="600" height="800" fill="url(#g)"/>
-      <text x="300" y="150" font-size="80" text-anchor="middle">🎉🎈🎂</text>
-      <text x="300" y="250" font-size="40" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">SHHH… IT'S A</text>
-      <text x="300" y="400" font-size="150" font-weight="bold" fill="#ffd23f" text-anchor="middle" font-family="Trebuchet MS,sans-serif">60th</text>
-      <text x="300" y="470" font-size="52" font-weight="bold" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">SURPRISE PARTY!</text>
-      <text x="300" y="540" font-size="30" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">Join us to celebrate ________</text>
-      <text x="300" y="600" font-size="30" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">Date: ________  Time: ________</text>
-      <text x="300" y="650" font-size="30" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">Place: ________</text>
-      <text x="300" y="740" font-size="22" fill="#fff" text-anchor="middle" font-family="Trebuchet MS,sans-serif">(add invitation.jpg to replace me)</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    const f='Georgia,Times New Roman,serif';
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+      <rect width="600" height="800" fill="#f6eedb"/>
+      <rect x="22" y="22" width="556" height="756" fill="none" stroke="#c9a55a" stroke-width="3"/>
+      <rect x="34" y="34" width="532" height="732" fill="none" stroke="#c9a55a" stroke-width="1"/>
+      <g text-anchor="middle" font-family="${f}" fill="#4a3a24">
+        <text x="300" y="130" font-size="17" letter-spacing="6">YOU ARE CORDIALLY INVITED</text>
+        <text x="300" y="170" font-size="17" letter-spacing="6">TO A SURPRISE CELEBRATION</text>
+        <text x="300" y="330" font-size="150" font-style="italic" fill="#7a1c2a">Sixty</text>
+        <text x="300" y="385" font-size="22" font-style="italic">years of a life well lived</text>
+        <line x1="210" y1="425" x2="390" y2="425" stroke="#c9a55a" stroke-width="1.5"/>
+        <text x="300" y="480" font-size="22">In honour of ____________________</text>
+        <text x="300" y="535" font-size="22">Date  ____________   Time  ________</text>
+        <text x="300" y="590" font-size="22">Venue  ____________________</text>
+        <text x="300" y="645" font-size="22">RSVP  ____________________</text>
+        <text x="300" y="715" font-size="15" font-style="italic" fill="#8a7343">Kindly keep this a secret</text>
+      </g></svg>`;
+    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   }
 
-  const env = document.getElementById('envelope');
-  const btn = document.getElementById('openBtn');
-  const hint = document.getElementById('hint');
-  const reveal = document.getElementById('reveal');
-  const closeBtn = document.getElementById('closeBtn');
-
-  function confetti(){
-    const colors=['#ff4d8d','#ffd23f','#4dd2ff','#7dff6b','#b57bff','#fff'];
-    for(let i=0;i<90;i++){
-      const c=document.createElement('div');
-      c.className='confetti';
-      c.style.left=Math.random()*100+'vw';
-      c.style.background=colors[i%colors.length];
-      c.style.animationDuration=(2+Math.random()*2.5)+'s';
-      c.style.animationDelay=(Math.random()*.6)+'s';
-      document.body.appendChild(c);
-      setTimeout(()=>c.remove(),5500);
-    }
-  }
+  const stage=document.getElementById('stage'),
+        env=document.getElementById('envelope'),
+        btn=document.getElementById('openBtn'),
+        reveal=document.getElementById('reveal'),
+        closeBtn=document.getElementById('closeBtn');
+  let timer;
+  const invite=document.getElementById('invite');
+  invite.onerror=()=>{invite.onerror=null;invite.src=placeholder()};
+  invite.src='invitation.jpg';
 
   btn.addEventListener('click',()=>{
-    env.classList.add('open');
+    env.classList.add('open');stage.classList.add('opened');
     btn.classList.add('gone');
-    hint.style.opacity=0;
-    setTimeout(()=>{reveal.classList.add('show');confetti();closeBtn.focus()},1500);
+    // seal breaks, flap opens, letter slides out, then the invitation comes forward
+    timer=setTimeout(()=>{reveal.classList.add('show');closeBtn.focus()},2600);
   });
 
-  closeBtn.addEventListener('click',()=>{
+  function close(){
+    clearTimeout(timer);
     reveal.classList.remove('show');
-    env.classList.remove('open');
-    btn.classList.remove('gone');
-    hint.style.opacity=.85;
-  });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reveal.classList.contains('show'))closeBtn.click()});
+    setTimeout(()=>{env.classList.remove('open');stage.classList.remove('opened');btn.classList.remove('gone')},500);
+  }
+  closeBtn.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&reveal.classList.contains('show'))close()});
 </script>
 </body>
 </html>
