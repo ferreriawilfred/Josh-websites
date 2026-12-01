@@ -169,18 +169,6 @@
                      70%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),0 0 0 6cqw rgba(230,192,120,0)}}
   @keyframes tapshine{0%,55%{left:-40%}100%{left:130%}}
   @keyframes badgeglow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,192,120,.25))}50%{filter:drop-shadow(0 0 16px rgba(246,227,161,.75))}}
-  .mute{
-    position:absolute;z-index:30;top:max(14px,env(safe-area-inset-top,0px));right:3.5cqw;
-    width:11cqw;height:11cqw;min-width:40px;min-height:40px;border-radius:50%;display:grid;place-items:center;
-    color:var(--gold-hi);background:rgba(2,20,28,.55);border:1px solid rgba(230,192,120,.7);cursor:pointer;
-    -webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-    opacity:0;pointer-events:none;transition:opacity .8s ease,background .3s;
-  }
-  .mute.show{opacity:1;pointer-events:auto}
-  .mute:hover,.mute:focus-visible{background:rgba(230,192,120,.25);outline:none}
-  .mute svg{width:50%;height:50%}
-  .mute .x{display:none}
-  .mute.off .wave{display:none}.mute.off .x{display:block}
   @keyframes breathe{50%{opacity:.7;transform:translateX(-50%) scale(1.03)}}
   @media (prefers-reduced-motion:reduce){
     .rise,.col,.vr,.sw,.half,.badge{transition-duration:.01s!important}.tap,.tap::before,.badge svg{animation:none!important}
@@ -228,13 +216,6 @@
       <div class="swatches" id="swatches"></div>
     </div>
   </div>
-  <button class="mute" id="mute" type="button" aria-label="Turn sound off" aria-pressed="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
-      <path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>
-      <path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/>
-    </svg>
-  </button>
   <button class="replay" id="replay" type="button">Watch again</button>
 
   <div class="gate" id="gate">
@@ -297,8 +278,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const c = $('fx'), g = c.getContext('2d');
   const COLORS = [[185,235,216],[185,235,216],[169,192,163],[169,192,163],[23,162,196],[30,134,255],[230,192,120],[255,255,255]];
   const CLUSTERS = [ // x, y, spread, count (normalised to the frame)
-    [1.00, 0.02, .32, 520], [0.00, 0.46, .26, 420], [0.02, 1.00, .36, 620],
-    [0.82, 1.02, .26, 300], [0.00, 0.00, .18, 180], [1.02, 0.62, .16, 150]
+    [1.00, 0.02, .32, 230], [0.00, 0.46, .26, 180], [0.02, 1.00, .36, 270],
+    [0.82, 1.02, .26, 130], [0.00, 0.00, .18, 80], [1.02, 0.62, .16, 60]
   ];
   let w, h, dpr, dots = [], stars = [], bokeh = [];
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -315,7 +296,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (x < -.02 || x > 1.02 || y < -.02 || y > 1.02) continue;
       const d = Math.hypot((x - .5) / .5, (y - .5) / .5);       // keep the middle calm so text stays readable
       const k = Math.min(1, Math.max(.1, (d - .45) / .4));
-      dots.push({x, y, r: rnd(1.1, 3.4), a: rnd(.55, 1) * k, s: rnd(.6, 2.4), p: rnd(0, 6.28), ci: (Math.random() * COLORS.length) | 0, dx: rnd(.002, .008), dy: rnd(.002, .01)});
+      const hi = Math.random() < .12;   // only a few bright accents; the rest stay soft and muted
+      dots.push({x, y, r: hi ? rnd(1.6, 2.8) : rnd(1, 2.4), a: (hi ? rnd(.6, .95) : rnd(.18, .45)) * k, s: rnd(.6, 2.4), p: rnd(0, 6.28), ci: (Math.random() * COLORS.length) | 0, dx: rnd(.002, .008), dy: rnd(.002, .01)});
     }
     const SIZES = [[12, 24], [12, 24], [12, 24], [14, 26], [30, 50], [30, 50], [34, 56], [34, 56], [60, 90], [64, 100], [80, 120]];  // varied sizes: small, medium, large
     for (let i = 0; i < SIZES.length; i++) {   // a few blurred bokeh discs
@@ -342,7 +324,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const sprites = COLORS.map(([r, gg, b]) => {
     const s = document.createElement('canvas'); s.width = s.height = 32; const x = s.getContext('2d');
     const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
-    gr.addColorStop(0, `rgba(${r},${gg},${b},1)`); gr.addColorStop(.35, `rgba(${r},${gg},${b},.75)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    gr.addColorStop(0, `rgba(${r},${gg},${b},.85)`); gr.addColorStop(.3, `rgba(${r},${gg},${b},.5)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
     x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s;
   });
   // bokeh: flat, very feathered disc
@@ -554,15 +536,12 @@ async function sequence(){
 
 $('tap').addEventListener('click', () => {
   const gate = $('gate'); gate.classList.add('go');
-  Sound.start(); $('mute').classList.add('show');
+  Sound.start();
   setTimeout(sequence, 1100);
   setTimeout(() => gate.classList.add('done'), 1800);
 });
 $('replay').addEventListener('click', sequence);
-$('mute').addEventListener('click', () => {
-  const on = Sound.toggle(), b = $('mute');
-  b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-});
+
 </script>
 </body>
 </html>
