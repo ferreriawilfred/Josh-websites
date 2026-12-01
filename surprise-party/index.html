@@ -43,7 +43,7 @@
 
   /* ---------- Invitation column ---------- */
   .content{
-    position:absolute;inset:7% 6% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:absolute;inset:7% 6% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;pointer-events:none;
   }
   .rise{
@@ -56,35 +56,39 @@
   .hush .rise.out{opacity:0;filter:blur(10px);transform:translateY(-6px) scale(.98)}
 
   .eyebrow{font:700 4.6cqw/1.2 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-  .title{margin-top:3.5cqw;font:700 16.5cqw/1.05 var(--script);color:var(--ivory);
+  .title{margin-top:3.5cqw;font:700 15.5cqw/1.05 var(--script);color:var(--ivory);
          text-shadow:0 0 18px rgba(120,220,230,.28),0 2px 6px rgba(0,0,0,.4)}
   .title span{display:block;white-space:nowrap}
-  .title #t2{font-size:10.4cqw;margin-top:1.5cqw}
+  .title #t2{font-size:7.6cqw;margin-top:1.5cqw;font-weight:600;opacity:.95}
 
-  .row{margin-top:8cqw;width:100%;display:grid;grid-template-columns:22cqw 1.5px 1fr 1.5px 22cqw;column-gap:3.4cqw;align-items:center}
-  .vr{height:25cqw;background:linear-gradient(transparent,var(--gold),transparent);transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  .row{margin-top:9cqw;width:100%;display:grid;grid-template-columns:22cqw 1.5px 1fr 1.5px 22cqw;column-gap:3cqw;align-items:center;font-family:var(--sans)}
+  .vr{height:17cqw;background:linear-gradient(transparent,var(--gold),transparent);transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
   .vr.in{transform:none}
   .col{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
   .col.in{opacity:1;transform:none}
-  .month{font:700 4.3cqw/1 var(--serif);letter-spacing:.07em;text-transform:uppercase;color:var(--ivory)}
-  .day{font:600 15.5cqw/.95 var(--serif);color:var(--gold);margin-top:1cqw}
-  .small{font:600 3.2cqw/1.2 var(--sans);letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--ivory);opacity:.9;margin-top:1.6cqw}
-  .venue{font:700 5.4cqw/1.25 var(--serif);color:var(--ivory)}
-  .venue-sub{font:600 3.3cqw/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:2cqw}
-  .hour{font:600 11.2cqw/.95 var(--serif);color:var(--gold)}
-  .ampm{font:700 5.6cqw/1 var(--serif);letter-spacing:.18em;color:var(--ivory);margin-top:1.6cqw}
+  .month{font:700 3.4cqw/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ivory)}
+  .day{font:700 11cqw/1 var(--sans);color:var(--gold);margin-top:1.6cqw}
+  .small{font:600 2.8cqw/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);opacity:.85;margin-top:1.8cqw;white-space:nowrap}
+  .venue{font:600 4cqw/1.4 var(--sans);color:var(--ivory)}
+  .venue-sub{font:500 2.8cqw/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:1.8cqw}
+  .hour{font:700 8.4cqw/1 var(--sans);color:var(--gold);letter-spacing:-.01em}
+  .ampm{font:700 3.8cqw/1 var(--sans);letter-spacing:.2em;color:var(--ivory);margin-top:1.8cqw}
 
-  .note{margin-top:8cqw;max-width:80cqw;font:600 5cqw/1.4 var(--serif);color:var(--gold)}
+  .note{margin-top:8cqw;max-width:78cqw;font:600 4.6cqw/1.4 var(--serif);color:var(--gold)}
 
-  .dress{margin-top:7.5cqw;display:flex;flex-direction:column;align-items:center;gap:4cqw}
-  .dress-title{font:700 3.9cqw/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ivory)}
-  .swatches{display:flex;gap:3.4cqw;justify-content:center}
-  .sw{display:flex;flex-direction:column;align-items:center;gap:2.4cqw;width:17cqw;
+  .secret{margin-top:6cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
+  .secret b{font:700 12.5cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
+  .secret small{font:700 3.3cqw/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+
+  .dress{margin-top:9cqw;display:flex;flex-direction:column;align-items:center;gap:3.4cqw}
+  .dress-title{font:600 3cqw/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ivory);opacity:.9}
+  .swatches{display:flex;gap:3cqw;justify-content:center}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:1.8cqw;width:15cqw;
       opacity:0;transform:scale(.6);transition:opacity .6s ease,transform .7s cubic-bezier(.3,1.5,.5,1)}
   .sw.in{opacity:1;transform:none}
-  .sw i{display:block;width:14.5cqw;height:14.5cqw;border-radius:50%;border:2.5px solid #fff;
-        box-shadow:0 0 0 1px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.45)}
-  .sw span{font:700 3.2cqw/1.25 var(--sans);letter-spacing:.05em;color:var(--ivory);text-transform:uppercase}
+  .sw i{display:block;width:9.5cqw;height:9.5cqw;border-radius:50%;border:2px solid #fff;
+        box-shadow:0 0 0 1px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.4)}
+  .sw span{font:600 2.6cqw/1.25 var(--sans);letter-spacing:.05em;color:var(--ivory);text-transform:uppercase}
 
   /* ---------- VIP gate ---------- */
   .gate{position:absolute;inset:0;z-index:10}
@@ -180,6 +184,8 @@
 
     <p class="rise note" id="note"></p>
 
+    <div class="rise secret" id="secret"><b id="secretMain"></b><small id="secretSub"></small></div>
+
     <div class="dress">
       <div class="rise dress-title" id="dressTitle">Dress code</div>
       <div class="swatches" id="swatches"></div>
@@ -214,7 +220,8 @@ const INVITE = {
   month: "December", day: "19", dowYear: "Sat · 2026",
   venue: "Venue to be announced", venueSub: "Details to follow",
   hour: "5:00", ampm: "PM",
-  note: "Please join us as we celebrate Myrna's 60th birthday. It's a surprise, so please keep it a secret.",
+  note: "Please join us as we celebrate Myrna's 60th birthday.",
+  secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
   colors: [                               // dress code: guests wear any of these
     { label: "Mint Green",    hex: "#b9ebd8" },
     { label: "Sea Foam",      hex: "#8fd3b6" },
@@ -312,6 +319,7 @@ $('month').textContent = INVITE.month; $('day').textContent = INVITE.day; $('dow
 $('venue').textContent = INVITE.venue; $('venueSub').textContent = INVITE.venueSub;
 $('hour').textContent = INVITE.hour; $('ampm').textContent = INVITE.ampm;
 $('note').textContent = INVITE.note;
+$('secretMain').textContent = INVITE.secret; $('secretSub').textContent = INVITE.secretSub;
 INVITE.colors.forEach(c => {
   const d = document.createElement('div'); d.className = 'sw';
   d.innerHTML = '<i style="background:' + c.hex + '"></i><span>' + c.label + '</span>';
@@ -340,6 +348,7 @@ async function sequence(){
   if (!await go(500)) return;  show('vr2');
   if (!await go(300)) return;  show('cTime');
   if (!await go(1200)) return; show('note');
+  if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
   for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); }
   if (!await go(1800)) return; $('replay').classList.add('show');
