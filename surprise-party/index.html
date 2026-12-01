@@ -15,7 +15,7 @@
     --velvet:#073247;
     --paper:#05222b; --paper-2:#031319;
     --ivory:#fbf7ec; --gold:#e6c078; --gold-deep:#c99a45; --gold-hi:#f6e3a1;
-    --mint:#b9ebd8; --seafoam:#8fd3b6; --cerulean:#17a2c4; --azure:#1e86ff;
+    --mint:#b9ebd8; --sage:#a9c0a3; --cerulean:#17a2c4; --azure:#1e86ff;
     --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
     --script:"Dancing Script","Snell Roundhand",cursive;
     --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
@@ -224,7 +224,7 @@ const INVITE = {
   secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
   colors: [                               // dress code: guests wear any of these
     { label: "Mint Green",    hex: "#b9ebd8" },
-    { label: "Sea Foam",      hex: "#8fd3b6" },
+    { label: "Sage Green",    hex: "#a9c0a3" },
     { label: "Cerulean Blue", hex: "#17a2c4" },
     { label: "Azure Blue",    hex: "#1e86ff" }
   ]
@@ -248,7 +248,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ---------- Background: drifting mist, glitter and sparkles ---------- */
 (function fx(){
   const c = $('fx'), g = c.getContext('2d');
-  const COLORS = [[185,235,216],[185,235,216],[143,211,182],[143,211,182],[23,162,196],[30,134,255],[230,192,120],[255,255,255]];
+  const COLORS = [[185,235,216],[185,235,216],[169,192,163],[169,192,163],[23,162,196],[30,134,255],[230,192,120],[255,255,255]];
   const CLUSTERS = [ // x, y, spread, count (normalised to the frame)
     [1.00, 0.02, .32, 520], [0.00, 0.46, .26, 420], [0.02, 1.00, .36, 620],
     [0.82, 1.02, .26, 300], [0.00, 0.00, .18, 180], [1.02, 0.62, .16, 150]
@@ -280,7 +280,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const blobs = [ // slow mist
     {x: .85, y: .12, r: .5, c: '70,200,210', f: .00011, p: 0},
     {x: .10, y: .50, r: .45, c: '30,134,255', f: .00013, p: 2},
-    {x: .20, y: .95, r: .55, c: '143,211,182', f: .00009, p: 4},
+    {x: .20, y: .95, r: .55, c: '169,192,163', f: .00009, p: 4},
     {x: .90, y: .85, r: .40, c: '23,162,196', f: .00012, p: 1}
   ];
   function star(x, y, r, a){
