@@ -11,7 +11,8 @@
   /* Layout: a 9:16 "phone" frame. A velvet VIP gate sits on top and splits open
      to reveal a red-carpet staircase where the invitation text appears line by line. */
   :root{
-    --velvet:#3a050c; --velvet-hi:#8a0f1c;
+    --velvet:#073247; --velvet-hi:#0b6a8f;
+    --mint:#bfe9d8; --seafoam:#8fd3b6; --cerulean:#17a2c4; --azure:#0a84ff;
     --gold:#d9b25f; --gold-hi:#f6e3a1; --gold-lo:#8d6a26;
     --neon:#fff3cf; --glow:#ffc95a;
     --script:"Great Vibes","Snell Roundhand",cursive;
@@ -24,10 +25,13 @@
 
   .frame{
     position:relative;height:100dvh;width:min(100vw,calc(100dvh * 9 / 16));
-    overflow:hidden;container-type:inline-size;background:#120808;
+    overflow:hidden;container-type:inline-size;background:#061a20;
   }
   #scene,#dust{position:absolute;inset:0;width:100%;height:100%}
   #scene{object-fit:cover}
+  #bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* keeps text readable over any background photo */
+  .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,15,25,.35),transparent 30%,rgba(0,15,25,.25) 55%,rgba(0,15,25,.78))}
 
   /* ---------- Text sequence ---------- */
   .layer{position:absolute;inset:0;pointer-events:none}
@@ -63,11 +67,13 @@
   .who{top:81.5%;font-size:11cqw}
   .age{top:90%;font-size:7.4cqw}
 
-  .d1{top:70%;font-size:4.7cqw;white-space:nowrap}
-  .d2{top:75.5%;font-size:5.2cqw}
-  .d3{top:80.6%;font-size:4.6cqw;padding-inline:6cqw}
-  .d4{top:85.2%;font-size:4cqw;padding-inline:6cqw}
-  .secret{top:89.6%;font-size:8cqw}
+  .d1{top:65%;font-size:4.7cqw;white-space:nowrap}
+  .d2{top:69.6%;font-size:5.2cqw}
+  .d3{top:74.2%;font-size:4.6cqw;padding-inline:6cqw}
+  .d4{top:78.8%;font-size:4cqw;padding-inline:6cqw}
+  .d5{top:82.6%;font-size:3.7cqw;line-height:1.5;padding-inline:6cqw;letter-spacing:.12em}
+  .d5 b{color:var(--gold-hi);font-weight:600}
+  .secret{top:92.4%;font-size:6.8cqw}
 
   /* ---------- VIP gate ---------- */
   .gate{position:absolute;inset:0;z-index:10}
@@ -79,10 +85,10 @@
   .velvet{
     position:absolute;top:0;bottom:0;width:200%;
     background:
-      radial-gradient(ellipse 60% 40% at 20% 25%,rgba(190,25,45,.75),transparent 70%),
-      radial-gradient(ellipse 55% 45% at 82% 70%,rgba(150,15,35,.8),transparent 70%),
-      radial-gradient(ellipse 40% 30% at 55% 10%,rgba(120,10,25,.7),transparent 70%),
-      repeating-linear-gradient(104deg,rgba(0,0,0,.30) 0 16px,rgba(255,70,80,.05) 16px 34px,rgba(0,0,0,.18) 34px 52px),
+      radial-gradient(ellipse 60% 40% at 20% 25%,rgba(23,162,196,.75),transparent 70%),
+      radial-gradient(ellipse 55% 45% at 82% 70%,rgba(10,110,230,.6),transparent 70%),
+      radial-gradient(ellipse 40% 30% at 55% 10%,rgba(143,211,182,.4),transparent 70%),
+      repeating-linear-gradient(104deg,rgba(0,20,40,.32) 0 16px,rgba(150,230,255,.06) 16px 34px,rgba(0,0,0,.18) 34px 52px),
       var(--velvet);
   }
   .half.l .velvet{left:0}.half.r .velvet{right:0}
@@ -103,11 +109,11 @@
   .tap{
     position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
     font:600 3.4cqw/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
-    background:rgba(20,0,4,.35);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
+    background:rgba(0,24,34,.4);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;
   }
-  .tap:hover,.tap:focus-visible{background:var(--gold);color:#2a0005;outline:none}
+  .tap:hover,.tap:focus-visible{background:var(--gold);color:#032028;outline:none}
   .gate.go .badge{transform:translate(-50%,-50%) scale(1.25);opacity:0}
   .gate.go .tap{opacity:0;pointer-events:none;animation:none}
   .gate.go .half.l{transform:translateX(-102%)}
@@ -132,6 +138,8 @@
 <body>
 <div class="frame" id="frame">
   <svg id="scene" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <img id="bg" alt="" hidden>
+  <div class="shade" aria-hidden="true"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
 
   <div class="layer" id="text">
@@ -152,6 +160,7 @@
     <div class="line caps d2" id="d2"></div>
     <div class="line caps d3" id="d3"></div>
     <div class="line caps d4" id="d4"></div>
+    <div class="line caps d5" id="d5"></div>
     <div class="line neon secret" id="secret">Keep it a secret</div>
   </div>
   <button class="replay" id="replay" type="button">Watch again</button>
@@ -183,7 +192,8 @@ const INVITE = {
   line1: "Saturday, Month 00, 2027",
   line2: "0:00 PM",
   line3: "Venue name and address",
-  line4: "RSVP: contact name · number"
+  line4: "RSVP: contact name · number",
+  dress: "Dress code: Mint · Sea foam · Cerulean · Azure<br><b>Guest of honor in gold</b>"
 };
 /* ================================================== */
 
@@ -195,45 +205,45 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 (function buildScene(){
   const svg = $('scene'); let s = '';
   s += `<defs>
-    <radialGradient id="wall" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#6b4330"/><stop offset=".55" stop-color="#241410"/><stop offset="1" stop-color="#0a0605"/></radialGradient>
+    <radialGradient id="wall" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#2f7380"/><stop offset=".55" stop-color="#0b2a34"/><stop offset="1" stop-color="#04141a"/></radialGradient>
     <linearGradient id="drape" x1="0" x2=".11" y1="0" y2="0" spreadMethod="repeat">
-      <stop offset="0" stop-color="#150c0a"/><stop offset=".35" stop-color="#3a261f"/><stop offset=".55" stop-color="#1b100d"/><stop offset="1" stop-color="#0d0706"/></linearGradient>
+      <stop offset="0" stop-color="#0a2a30"/><stop offset=".35" stop-color="#216069"/><stop offset=".55" stop-color="#0e343c"/><stop offset="1" stop-color="#061c22"/></linearGradient>
     <linearGradient id="drapeFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0c0a0a"/><stop offset="1" stop-color="#1b1716"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c4f5e6" stop-opacity=".55"/><stop offset="1" stop-color="#c4f5e6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#07161b"/><stop offset="1" stop-color="#10282e"/></linearGradient>
     <radialGradient id="ball" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".35" stop-color="#d98a3c"/><stop offset="1" stop-color="#5a2a0c"/></radialGradient>
     <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
-    <linearGradient id="tread" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3171a"/><stop offset="1" stop-color="#b80d10"/></linearGradient>
+    <linearGradient id="tread" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#58c2a0"/><stop offset="1" stop-color="#3aa889"/></linearGradient>
   </defs>`;
   s += `<rect width="720" height="1280" fill="url(#wall)"/>`;
   s += `<ellipse cx="360" cy="330" rx="190" ry="330" fill="url(#glow)"/>`;
   // back wall columns and arch hint
-  s += `<rect x="150" y="420" width="420" height="130" fill="#120b09" opacity=".8"/>`;
+  s += `<rect x="150" y="420" width="420" height="130" fill="#0a2229" opacity=".8"/>`;
   // dark stairs hall
-  s += `<path d="M215 535H505L720 1280H0Z" fill="#100c0b"/>`;
+  s += `<path d="M215 535H505L720 1280H0Z" fill="#08181d"/>`;
   s += `<rect x="0" y="835" width="720" height="445" fill="url(#floor)"/>`;
   // step lines across the hall
   const N = 22, top = 535, H = 745;
   const yk = k => top + H * Math.pow(k / N, 1.8);
   for (let k = 1; k <= N; k++) {
     const y = yk(k), hw = 150 + (y - top) * 1.0;
-    s += `<line x1="${360 - hw}" x2="${360 + hw}" y1="${y}" y2="${y}" stroke="#2c2522" stroke-width="${1 + k * .12}" opacity=".9"/>`;
+    s += `<line x1="${360 - hw}" x2="${360 + hw}" y1="${y}" y2="${y}" stroke="#1d4047" stroke-width="${1 + k * .12}" opacity=".9"/>`;
   }
   // red carpet
   const cl = y => 295 - 355 * (y - top) / H, cr = y => 425 + 355 * (y - top) / H;
   for (let k = 0; k < N; k++) {
     const y0 = yk(k), y1 = yk(k + 1), ym = y0 + (y1 - y0) * .62;
     s += `<polygon points="${cl(y0)},${y0} ${cr(y0)},${y0} ${cr(ym)},${ym} ${cl(ym)},${ym}" fill="url(#tread)"/>`;
-    s += `<polygon points="${cl(ym)},${ym} ${cr(ym)},${ym} ${cr(y1)},${y1} ${cl(y1)},${y1}" fill="#7d0709"/>`;
+    s += `<polygon points="${cl(ym)},${ym} ${cr(ym)},${ym} ${cr(y1)},${y1} ${cl(y1)},${y1}" fill="#25705f"/>`;
   }
-  s += `<line x1="${cl(top)}" y1="${top}" x2="${cl(1280)}" y2="1280" stroke="#c99a68" stroke-width="5"/>`;
-  s += `<line x1="${cr(top)}" y1="${top}" x2="${cr(1280)}" y2="1280" stroke="#c99a68" stroke-width="5"/>`;
+  s += `<line x1="${cl(top)}" y1="${top}" x2="${cl(1280)}" y2="1280" stroke="#d9b25f" stroke-width="5"/>`;
+  s += `<line x1="${cr(top)}" y1="${top}" x2="${cr(1280)}" y2="1280" stroke="#d9b25f" stroke-width="5"/>`;
   // curtains
   s += `<path d="M-20 0H335C318 170 250 320 160 410C105 466 50 500 -20 520Z" fill="url(#drape)"/>`;
   s += `<path d="M740 0H385C402 170 470 320 560 410C615 466 670 500 740 520Z" fill="url(#drape)"/>`;
   s += `<path d="M-20 0H335C318 170 250 320 160 410C105 466 50 500 -20 520Z" fill="url(#drapeFade)"/>`;
   s += `<path d="M740 0H385C402 170 470 320 560 410C615 466 670 500 740 520Z" fill="url(#drapeFade)"/>`;
-  s += `<path d="M-20 500C60 520 130 600 150 720L-20 760Z" fill="#0e0807"/><path d="M740 500C660 520 590 600 570 720L740 760Z" fill="#0e0807"/>`;
+  s += `<path d="M-20 500C60 520 130 600 150 720L-20 760Z" fill="#051a1f"/><path d="M740 500C660 520 590 600 570 720L740 760Z" fill="#051a1f"/>`;
   // stanchions + ropes
   const posts = {
     L: [[48, 635, 955, 1], [116, 603, 860, .93], [190, 538, 703, .72], [235, 484, 640, .5]],
@@ -242,13 +252,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const rope = (a, b) => {
     const x1 = a[0], y1 = a[1] + 22 * a[3], x2 = b[0], y2 = b[1] + 22 * b[3];
     const sag = 34 * (a[3] + b[3]) / 2, mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
-    return `<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#9c0b0f" stroke-width="${9 * (a[3] + b[3]) / 2}" stroke-linecap="round"/>
-            <path d="M${x1} ${y1 - 2}Q${mx} ${my - 2} ${x2} ${y2 - 2}" fill="none" stroke="#e0383a" stroke-opacity=".55" stroke-width="${2.5 * (a[3] + b[3]) / 2}" stroke-linecap="round"/>`;
+    return `<path d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#0a8fc2" stroke-width="${9 * (a[3] + b[3]) / 2}" stroke-linecap="round"/>
+            <path d="M${x1} ${y1 - 2}Q${mx} ${my - 2} ${x2} ${y2 - 2}" fill="none" stroke="#7fd6f7" stroke-opacity=".55" stroke-width="${2.5 * (a[3] + b[3]) / 2}" stroke-linecap="round"/>`;
   };
   const post = p => {
     const [x, by, ey, sc] = p;
     return `<ellipse cx="${x}" cy="${ey}" rx="${30 * sc}" ry="${9 * sc}" fill="#b9792f"/><ellipse cx="${x}" cy="${ey - 3 * sc}" rx="${22 * sc}" ry="${6 * sc}" fill="#e6b86a"/>
-            <rect x="${x - 6 * sc}" y="${by}" width="${12 * sc}" height="${ey - by}" fill="#1a1210"/>
+            <rect x="${x - 6 * sc}" y="${by}" width="${12 * sc}" height="${ey - by}" fill="#0b1a1f"/>
             <rect x="${x - 6 * sc}" y="${by}" width="${3 * sc}" height="${ey - by}" fill="#6b4a2a" opacity=".7"/>
             <circle cx="${x}" cy="${by}" r="${21 * sc}" fill="url(#ball)"/>`;
   };
@@ -258,6 +268,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   }
   s += `<rect width="720" height="1280" fill="url(#vig)"/>`;
   svg.innerHTML = s;
+})();
+
+/* ---------- Optional photo background: add background.jpg beside this file ---------- */
+(function(){
+  const im = new Image();
+  im.onload = () => { $('bg').src = im.src; $('bg').hidden = false; $('scene').style.display = 'none'; };
+  im.src = 'background.jpg';
 })();
 
 /* ---------- Gate decoration: gold X on each velvet half ---------- */
@@ -294,6 +311,7 @@ $('who').textContent  = INVITE.name;
 $('age').textContent  = INVITE.age;
 $('d1').textContent = INVITE.line1; $('d2').textContent = INVITE.line2;
 $('d3').textContent = INVITE.line3; $('d4').textContent = INVITE.line4;
+$('d5').innerHTML = INVITE.dress;
 
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); });
 const hide = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); });
@@ -320,6 +338,7 @@ async function sequence(){
   if (!await go(600)) return;  show('d2');
   if (!await go(600)) return;  show('d3');
   if (!await go(600)) return;  show('d4');
+  if (!await go(600)) return;  show('d5');
   if (!await go(1400)) return; show('secret');
   if (!await go(1500)) return; $('replay').classList.add('show');
 }
