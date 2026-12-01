@@ -169,6 +169,18 @@
                      70%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),0 0 0 6cqw rgba(230,192,120,0)}}
   @keyframes tapshine{0%,55%{left:-40%}100%{left:130%}}
   @keyframes badgeglow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,192,120,.25))}50%{filter:drop-shadow(0 0 16px rgba(246,227,161,.75))}}
+  .mute{
+    position:absolute;z-index:30;top:max(14px,env(safe-area-inset-top,0px));right:3.5cqw;
+    width:11cqw;height:11cqw;min-width:40px;min-height:40px;border-radius:50%;display:grid;place-items:center;
+    color:var(--gold-hi);background:rgba(2,20,28,.55);border:1px solid rgba(230,192,120,.7);cursor:pointer;
+    -webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;transition:opacity .8s ease,background .3s;
+  }
+  .mute.show{opacity:1;pointer-events:auto}
+  .mute:hover,.mute:focus-visible{background:rgba(230,192,120,.25);outline:none}
+  .mute svg{width:50%;height:50%}
+  .mute .x{display:none}
+  .mute.off .wave{display:none}.mute.off .x{display:block}
   @keyframes breathe{50%{opacity:.7;transform:translateX(-50%) scale(1.03)}}
   @media (prefers-reduced-motion:reduce){
     .rise,.col,.vr,.sw,.half,.badge{transition-duration:.01s!important}.tap,.tap::before,.badge svg{animation:none!important}
@@ -216,6 +228,13 @@
       <div class="swatches" id="swatches"></div>
     </div>
   </div>
+  <button class="mute" id="mute" type="button" aria-label="Turn sound off" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/>
+      <path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>
+      <path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
   <button class="replay" id="replay" type="button">Watch again</button>
 
   <div class="gate" id="gate">
@@ -385,6 +404,112 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   })(0);
 })();
 
+/* ---------- Sound: everything is synthesised in the browser (no audio files) ---------- */
+const Sound = (() => {
+  let ctx, bus, master, on = true, started = false, padTimer, twTimer, padIdx = 0;
+  const CHORDS = [
+    [130.81, 196.00, 261.63, 329.63, 493.88],   // C add9
+    [110.00, 164.81, 261.63, 329.63, 392.00],   // A minor 7
+    [87.31, 174.61, 261.63, 349.23, 440.00],    // F major 7
+    [98.00, 196.00, 293.66, 392.00, 493.88]     // G6
+  ];
+  const PENTA = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.5, 1174.66, 1318.5];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function impulse(sec, decay){
+    const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return b;
+  }
+  function init(){
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    ctx = new AC(); master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    bus = ctx.createGain(); bus.connect(master);
+    const rev = ctx.createConvolver(); rev.buffer = impulse(2.6, 2.4);
+    const wet = ctx.createGain(); wet.gain.value = .45; bus.connect(rev); rev.connect(wet); wet.connect(master);
+    return true;
+  }
+  const now = () => ctx.currentTime;
+
+  function bell(f, delay = 0, vol = .1, dur = 2.4){
+    if (!ctx || !on) return; const t0 = now() + delay;
+    [[1, 1], [2.01, .35], [3.99, .12]].forEach(([m, v], i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol * v, t0 + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + dur / (1 + i * .9));
+      o.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + dur + .1);
+    });
+  }
+  function noiseSrc(sec){
+    const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(); s.buffer = b; return s;
+  }
+  function sweep(dur, f0, f1, vol, q = .9, delay = 0){
+    if (!ctx || !on) return; const t0 = now() + delay, s = noiseSrc(dur + .2), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * .45); g.gain.linearRampToValueAtTime(0, t0 + dur);
+    s.connect(f); f.connect(g); g.connect(bus); s.start(t0); s.stop(t0 + dur + .2);
+  }
+  function thump(vol = .5, delay = 0){
+    if (!ctx || !on) return; const t0 = now() + delay, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(110, t0); o.frequency.exponentialRampToValueAtTime(38, t0 + .45);
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .7);
+    o.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + .8);
+  }
+  function chord(freqs, dur, vol = .03){
+    if (!ctx || !on) return; const t0 = now();
+    freqs.forEach((f, i) => [-6, 6].forEach(det => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o.type = i < 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = det;
+      lp.type = 'lowpass'; lp.frequency.value = 1100;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 2.6); g.gain.setValueAtTime(vol, t0 + dur - 3.4); g.gain.linearRampToValueAtTime(0, t0 + dur);
+      o.connect(lp); lp.connect(g); g.connect(bus); o.start(t0); o.stop(t0 + dur + .1);
+    }));
+  }
+  function ambient(){
+    clearInterval(padTimer); clearTimeout(twTimer);
+    const step = () => { chord(CHORDS[padIdx++ % CHORDS.length], 11, .026); };
+    step(); padTimer = setInterval(step, 7000);
+    const tw = () => { if (on && !document.hidden) bell(PENTA[(Math.random() * PENTA.length) | 0], 0, .03, 3); twTimer = setTimeout(tw, rnd(1500, 3600)); };
+    twTimer = setTimeout(tw, 2500);
+  }
+
+  const api = {
+    start(){            // must be called from the tap
+      if (started) return; if (!init()) return; started = true;
+      if (ctx.state === 'suspended') ctx.resume();
+      master.gain.setTargetAtTime(.5, now(), .3);
+      // gate opening: soft click, sweep, deep thump, rising sparkle
+      bell(1568, 0, .06, 1.2); sweep(1.9, 250, 3200, .22, .8, .12); thump(.55, .5);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => bell(f, 1.0 + i * .11, .07, 2.8));
+      setTimeout(ambient, 600);
+    },
+    toggle(){ on = !on; if (ctx) master.gain.setTargetAtTime(on ? .5 : 0, now(), .15); return on; },
+    isOn: () => on,
+    suspend(){ if (ctx) ctx.suspend(); }, resume(){ if (ctx && on) ctx.resume(); },
+    play(name){
+      if (!ctx || !on) return;
+      switch (name) {
+        case 'hush':   sweep(1.2, 2600, 5200, .16, 1.2); break;
+        case 'tick':   bell(1318.5, 0, .05, .5); break;
+        case 'impact': thump(.45); bell(261.63, 0, .09, 3); bell(523.25, .02, .06, 3); break;
+        case 'soft':   bell(783.99, 0, .06, 2.4); break;
+        case 'chime0': bell(523.25, 0, .09, 2.8); bell(659.25, .14, .08, 2.8); bell(783.99, .28, .08, 3); break;
+        case 'chime1': bell(659.25, 0, .08, 2.2); break;
+        case 'chime2': bell(783.99, 0, .08, 2.2); break;
+        case 'chime3': bell(1046.5, 0, .08, 2.6); break;
+        case 'secret': sweep(1.4, 1800, 4200, .1, 1.5); bell(392.00, .1, .09, 3.2); bell(587.33, .35, .06, 3.2); break;
+        case 'swish':  sweep(1.1, 1200, 400, .12, .8); break;
+      }
+    },
+    sparkle(i){ bell([880, 1046.5, 1174.66, 1318.5, 1568][i % 5], 0, .06, 1.8); bell([1318.5, 1568, 1760, 2093, 2349][i % 5], .05, .03, 1.4); }
+  };
+  document.addEventListener('visibilitychange', () => document.hidden ? api.suspend() : api.resume());
+  return api;
+})();
+
 /* ---------- Fill in details ---------- */
 $('t1').textContent = INVITE.line1; $('t2').textContent = INVITE.line2;
 $('month').textContent = INVITE.month; $('day').textContent = INVITE.day; $('dowYear').textContent = INVITE.dowYear;
@@ -399,8 +524,9 @@ INVITE.colors.forEach(c => {
 });
 
 /* ---------- Sequence ---------- */
-const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); });
-const hide = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); });
+const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', eyebrow: 'soft', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', note: 'soft', secret: 'secret', dressTitle: 'tick'};
+const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); if (SFX[i]) Sound.play(SFX[i]); });
+const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); }); Sound.play('swish'); };
 let run = 0;
 
 async function sequence(){
@@ -422,16 +548,21 @@ async function sequence(){
   if (!await go(1200)) return; show('note');
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
-  for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); }
+  let si = 0; for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); Sound.sparkle(si++); }
   if (!await go(1800)) return; $('replay').classList.add('show');
 }
 
 $('tap').addEventListener('click', () => {
   const gate = $('gate'); gate.classList.add('go');
+  Sound.start(); $('mute').classList.add('show');
   setTimeout(sequence, 1100);
   setTimeout(() => gate.classList.add('done'), 1800);
 });
 $('replay').addEventListener('click', sequence);
+$('mute').addEventListener('click', () => {
+  const on = Sound.toggle(), b = $('mute');
+  b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+});
 </script>
 </body>
 </html>
