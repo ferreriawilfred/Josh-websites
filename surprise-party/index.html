@@ -268,7 +268,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       if (x < -.02 || x > 1.02 || y < -.02 || y > 1.02) continue;
       const d = Math.hypot((x - .5) / .5, (y - .5) / .5);       // keep the middle calm so text stays readable
       const k = Math.min(1, Math.max(.1, (d - .45) / .4));
-      dots.push({x, y, r: rnd(1.1, 3.4), a: rnd(.55, 1) * k, s: rnd(.6, 2.4), p: rnd(0, 6.28), c: COLORS[(Math.random() * COLORS.length) | 0], dx: rnd(.002, .008), dy: rnd(.002, .01)});
+      dots.push({x, y, r: rnd(1.1, 3.4), a: rnd(.55, 1) * k, s: rnd(.6, 2.4), p: rnd(0, 6.28), ci: (Math.random() * COLORS.length) | 0, dx: rnd(.002, .008), dy: rnd(.002, .01)});
     }
     for (let i = 0; i < 9; i++) {
       const [cx, cy, sp] = CLUSTERS[i % CLUSTERS.length];
@@ -283,12 +283,27 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     {x: .20, y: .95, r: .55, c: '169,192,163', f: .00009, p: 4},
     {x: .90, y: .85, r: .40, c: '23,162,196', f: .00012, p: 1}
   ];
+  // soft round glitter: one pre-rendered feathered dot per colour
+  const sprites = COLORS.map(([r, gg, b]) => {
+    const s = document.createElement('canvas'); s.width = s.height = 32; const x = s.getContext('2d');
+    const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, `rgba(${r},${gg},${b},1)`); gr.addColorStop(.35, `rgba(${r},${gg},${b},.75)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return s;
+  });
+  // soft sparkle: feathered glow with thin tapered rays (no hard edges)
+  function streak(r, ang){
+    g.save(); g.rotate(ang); g.scale(1, .07);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.4, 'rgba(210,250,240,.4)'); gr.addColorStop(1, 'rgba(210,250,240,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill(); g.restore();
+  }
   function star(x, y, r, a){
     g.save(); g.translate(x, y); g.globalAlpha = a; g.globalCompositeOperation = 'lighter';
-    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r * .5); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(180,240,230,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * .5, 0, 6.28); g.fill();
-    g.strokeStyle = 'rgba(230,255,250,.95)'; g.lineWidth = Math.max(1, r * .05);
-    g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.moveTo(0, -r); g.lineTo(0, r); g.stroke(); g.restore();
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, r * .45);
+    gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.5, 'rgba(190,245,235,.25)'); gr.addColorStop(1, 'rgba(190,245,235,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * .45, 0, 6.2832); g.fill();
+    streak(r, 0); streak(r, 1.5708); streak(r * .55, .7854); streak(r * .55, -.7854);
+    g.restore();
   }
   (function frame(t){
     g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter';
@@ -301,9 +316,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     for (const d of dots) {
       const tw = .3 + .7 * (.5 + .5 * Math.sin(t * .001 * d.s + d.p));
       const x = (d.x + Math.sin(t * .0003 * d.s + d.p) * d.dx) * w, y = (d.y + Math.cos(t * .00025 * d.s + d.p) * d.dy) * h;
-      g.fillStyle = `rgba(${d.c[0]},${d.c[1]},${d.c[2]},${(d.a * tw).toFixed(3)})`;
-      const s = d.r * dpr; g.fillRect(x - s / 2, y - s / 2, s, s);
+      g.globalAlpha = Math.min(1, d.a * tw);
+      const s = d.r * dpr * 2.4; g.drawImage(sprites[d.ci], x - s / 2, y - s / 2, s, s);
     }
+    g.globalAlpha = 1;
     for (const s of stars) {
       const ph = ((t + s.off) % s.per) / s.per, a = Math.pow(Math.max(0, Math.sin(ph * 3.1416)), 10);
       if (a > .02) star(s.x * w, s.y * h, s.s * w * (.6 + .6 * a), a);
