@@ -2,8 +2,8 @@
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script:wght@600;700&family=Montserrat:wght@500;600;700&display=swap");
 #inv-root{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#0b3340 0%,#05222b 55%,#020b0f 100%);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif;line-height:normal;text-align:left}
-#inv-root{--velvet:#073247;
-    --paper:#05222b; --paper-2:#031319;
+#inv-root{--velvet:#3a0710;
+    --paper:#4a0812; --paper-2:#080203;
     --ivory:#fbf7ec; --gold:#e6c078; --gold-deep:#c99a45; --gold-hi:#f6e3a1;
     --mint:#b9ebd8; --sage:#a9c0a3; --cerulean:#17a2c4; --azure:#1e86ff;
     --script:"Dancing Script","Snell Roundhand",cursive;
@@ -11,12 +11,12 @@
 #inv-root *{box-sizing:border-box;margin:0;padding:0}
 #inv-root .iv-frame{position:relative;height:100%;width:min(100%,calc(100dvh * 9 / 16));
     overflow:hidden;container-type:inline-size;color:var(--ivory);
-    background:radial-gradient(ellipse at 50% 45%,#0b3340 0%,var(--paper) 55%,var(--paper-2) 100%);}
+    background:radial-gradient(ellipse at 50% 42%,#8a1224 0%,var(--paper) 50%,var(--paper-2) 100%);}
 #inv-root .iv-frame::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");}
 #inv-root #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #inv-root .iv-hush{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5cqw;pointer-events:none}
-#inv-root .iv-shhh{font:700 30cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 14px rgba(190,240,225,.8),0 0 36px rgba(60,190,220,.55)}
+#inv-root .iv-shhh{font:700 30cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 14px rgba(246,214,140,.75),0 0 36px rgba(230,60,70,.6)}
 #inv-root .iv-itsa{font:600 5.4cqw/1.2 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center}
 #inv-root .iv-surp{font:700 10cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);text-align:center}
 #inv-root .iv-content{position:absolute;inset:7% 6% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -28,7 +28,7 @@
 #inv-root .iv-hush .iv-rise.iv-in{transform:none}
 #inv-root .iv-hush .iv-rise.iv-out{opacity:0;filter:blur(10px);transform:translateY(-6px) scale(.98)}
 #inv-root .iv-title{margin-top:5cqw;font:700 15.5cqw/1.05 var(--script);color:var(--ivory);
-         text-shadow:0 0 18px rgba(120,220,230,.28),0 2px 6px rgba(0,0,0,.4)}
+         text-shadow:0 0 18px rgba(230,192,120,.3),0 2px 6px rgba(0,0,0,.45)}
 #inv-root .iv-title span{display:block;white-space:nowrap}
 #inv-root .iv-title #t2{font:600 3.2cqw/1.2 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:4cqw;text-shadow:none}
 #inv-root .iv-row{margin-top:12cqw;width:100%;display:grid;grid-template-columns:23cqw 1.5px 1fr 1.5px 23cqw;column-gap:2.4cqw;align-items:center;font-family:var(--sans)}
@@ -49,10 +49,10 @@
           -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
 #inv-root .iv-dirbtn svg{width:4.2cqw;height:4.2cqw;flex:none}
 #inv-root .iv-dirbtn:hover, #inv-root .iv-dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
-#inv-root .iv-sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(2,12,16,.62);
+#inv-root .iv-sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(8,1,3,.7);
          backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 #inv-root .iv-sheet.iv-show{opacity:1;visibility:visible;transition:opacity .4s ease}
-#inv-root .iv-panel{width:100%;max-height:88%;overflow-y:auto;background:linear-gradient(#0c3340,#06222b);border-top:1px solid rgba(230,192,120,.6);
+#inv-root .iv-panel{width:100%;max-height:88%;overflow-y:auto;background:linear-gradient(#5a0c18,#1a0307);border-top:1px solid rgba(230,192,120,.6);
          border-radius:6cqw 6cqw 0 0;padding:7cqw 7cqw calc(7cqw + env(safe-area-inset-bottom,0px));color:var(--ivory);
          transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);text-align:left}
 #inv-root .iv-sheet.iv-show .iv-panel{transform:none}
@@ -79,6 +79,9 @@
 #inv-root .iv-sw.iv-in{opacity:1;transform:none}
 #inv-root .iv-sw i{display:block;width:7.2cqw;height:7.2cqw;border-radius:50%;border:1.5px solid #fff;
         box-shadow:0 0 0 1px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.4)}
+#inv-root .iv-sw.iv-no i{background:#c4161f;position:relative;overflow:hidden}
+#inv-root .iv-sw.iv-no i::after{content:"";position:absolute;left:50%;top:-15%;width:2.5px;height:130%;background:#fff;transform:translateX(-50%) rotate(45deg)}
+#inv-root .iv-sw.iv-no span{font-weight:700}
 #inv-root .iv-sw span{font:600 2.3cqw/1.25 var(--sans);letter-spacing:.05em;color:var(--ivory);text-transform:uppercase}
 #inv-root .iv-gate{position:absolute;inset:0;z-index:10}
 #inv-root .iv-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
@@ -87,10 +90,10 @@
 #inv-root .iv-half.iv-r{right:0}
 #inv-root .iv-velvet{position:absolute;top:0;bottom:0;width:200%;
     background:
-      radial-gradient(ellipse 60% 40% at 20% 25%,rgba(23,162,196,.75),transparent 70%),
-      radial-gradient(ellipse 55% 45% at 82% 70%,rgba(10,110,230,.6),transparent 70%),
-      radial-gradient(ellipse 40% 30% at 55% 10%,rgba(143,211,182,.4),transparent 70%),
-      repeating-linear-gradient(104deg,rgba(0,20,40,.32) 0 16px,rgba(150,230,255,.06) 16px 34px,rgba(0,0,0,.18) 34px 52px),
+      radial-gradient(ellipse 60% 40% at 20% 25%,rgba(200,25,45,.78),transparent 70%),
+      radial-gradient(ellipse 55% 45% at 82% 70%,rgba(140,12,30,.8),transparent 70%),
+      radial-gradient(ellipse 40% 30% at 55% 10%,rgba(110,8,22,.7),transparent 70%),
+      repeating-linear-gradient(104deg,rgba(0,0,0,.34) 0 16px,rgba(255,80,90,.06) 16px 34px,rgba(0,0,0,.18) 34px 52px),
       var(--velvet);}
 #inv-root .iv-half.iv-l .iv-velvet{left:0}
 #inv-root .iv-half.iv-r .iv-velvet{right:0}
@@ -105,7 +108,7 @@
 #inv-root .iv-badge svg{display:block;width:100%;height:auto}
 #inv-root .iv-tap{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
     font:600 3.4cqw/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
-    background:rgba(0,24,34,.4);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
+    background:rgba(30,0,6,.45);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;}
 #inv-root .iv-tap:hover, #inv-root .iv-tap:focus-visible{background:var(--gold);color:#032028;outline:none}
@@ -242,10 +245,9 @@ const INVITE = {
   note: "Please arrive before 3:00 PM so we can all be in place.",
   secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
   colors: [                               // dress code: guests wear any of these
-    { label: "Mint Green",    hex: "#b9ebd8" },
-    { label: "Sage Green",    hex: "#a9c0a3" },
-    { label: "Cerulean Blue", hex: "#17a2c4" },
-    { label: "Azure Blue",    hex: "#1e86ff" }
+    { label: "Sunshine Yellow", hex: "#f7d23e" },
+    { label: "Antique Gold",    hex: "#c4932a" },
+    { label: "Strictly no red", no: true }
   ]
 };
 /* ================================================== */
@@ -267,7 +269,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 /* ---------- Background: drifting mist, glitter and sparkles ---------- */
 (function fx(){
   const c = $('fx'), g = c.getContext('2d');
-  const COLORS = [[185,235,216],[185,235,216],[169,192,163],[169,192,163],[23,162,196],[30,134,255],[230,192,120],[255,255,255]];
+  const COLORS = [[246,214,140],[246,214,140],[230,192,120],[230,192,120],[226,52,66],[255,120,120],[255,236,190],[255,255,255]];
   const CLUSTERS = [ // x, y, spread, count (normalised to the frame)
     [1.00, 0.02, .32, 230], [0.00, 0.46, .26, 180], [0.02, 1.00, .36, 270],
     [0.82, 1.02, .26, 130], [0.00, 0.00, .18, 80], [1.02, 0.62, .16, 60]
@@ -306,10 +308,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   size(); seed(); addEventListener('resize', () => { size(); seed(); });
 
   const blobs = [ // slow mist
-    {x: .85, y: .12, r: .5, c: '70,200,210', f: .00011, p: 0},
-    {x: .10, y: .50, r: .45, c: '30,134,255', f: .00013, p: 2},
-    {x: .20, y: .95, r: .55, c: '169,192,163', f: .00009, p: 4},
-    {x: .90, y: .85, r: .40, c: '23,162,196', f: .00012, p: 1}
+    {x: .85, y: .12, r: .5, c: '255,196,110', f: .00011, p: 0},
+    {x: .10, y: .50, r: .45, c: '240,60,70', f: .00013, p: 2},
+    {x: .20, y: .95, r: .55, c: '255,170,90', f: .00009, p: 4},
+    {x: .90, y: .85, r: .40, c: '220,40,55', f: .00012, p: 1}
   ];
   // soft round glitter: one pre-rendered feathered dot per colour
   const sprites = COLORS.map(([r, gg, b]) => {
@@ -336,13 +338,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   function streak(r, ang){
     g.save(); g.rotate(ang); g.scale(1, .07);
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, r);
-    gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.4, 'rgba(210,250,240,.4)'); gr.addColorStop(1, 'rgba(210,250,240,0)');
+    gr.addColorStop(0, 'rgba(255,248,225,.95)'); gr.addColorStop(.4, 'rgba(255,225,160,.4)'); gr.addColorStop(1, 'rgba(255,225,160,0)');
     g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill(); g.restore();
   }
   function star(x, y, r, a){
     g.save(); g.translate(x, y); g.globalAlpha = a; g.globalCompositeOperation = 'lighter';
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, r * .45);
-    gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.5, 'rgba(190,245,235,.25)'); gr.addColorStop(1, 'rgba(190,245,235,0)');
+    gr.addColorStop(0, 'rgba(255,248,225,.85)'); gr.addColorStop(.5, 'rgba(255,225,160,.25)'); gr.addColorStop(1, 'rgba(255,225,160,0)');
     g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r * .45, 0, 6.2832); g.fill();
     streak(r, 0); streak(r, 1.5708); streak(r * .55, .7854); streak(r * .55, -.7854);
     g.restore();
@@ -498,8 +500,8 @@ $('sheetClose').addEventListener('click', () => sheet.classList.remove('iv-show'
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('iv-show'); });
 $('secretMain').textContent = INVITE.secret; $('secretSub').textContent = INVITE.secretSub;
 INVITE.colors.forEach(c => {
-  const d = document.createElement('div'); d.className = 'iv-sw';
-  d.innerHTML = '<i style="background:' + c.hex + '"></i><span>' + c.label + '</span>';
+  const d = document.createElement('div'); d.className = 'iv-sw' + (c.no ? ' iv-no' : '');
+  d.innerHTML = '<i' + (c.hex ? ' style="background:' + c.hex + '"' : '') + '></i><span>' + c.label + '</span>';
   $('swatches').appendChild(d);
 });
 
