@@ -59,7 +59,7 @@
   .title span{display:block;white-space:nowrap}
   .title #t2{font:600 3.2cqw/1.2 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:4cqw;text-shadow:none}
 
-  .row{margin-top:12cqw;width:100%;display:grid;grid-template-columns:23cqw 1.5px 1fr 1.5px 23cqw;column-gap:2.4cqw;align-items:center;font-family:var(--sans)}
+  .row{margin-top:10cqw;width:100%;display:grid;grid-template-columns:23cqw 1.5px 1fr 1.5px 23cqw;column-gap:2.4cqw;align-items:center;font-family:var(--sans)}
   .vr{height:13.5cqw;background:linear-gradient(transparent,var(--gold),transparent);transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
   .vr.in{transform:none}
   .col{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -73,7 +73,7 @@
   .ampm{font:700 3.1cqw/1 var(--sans);letter-spacing:.2em;color:var(--ivory);margin-top:1.4cqw}
 
 
-  .dirbtn{margin-top:12cqw;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:2cqw;
+  .dirbtn{margin-top:9cqw;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:2cqw;
           font:600 3cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);
           background:rgba(230,192,120,.08);border:1px solid rgba(230,192,120,.75);border-radius:999px;padding:3.2cqw 6cqw;min-height:11cqw;
           -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
@@ -111,11 +111,11 @@
   .skip:hover,.skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none;opacity:1}
   .skip:active{transform:translateX(-50%) scale(.96)}
 
-  .secret{margin-top:10cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
+  .secret{margin-top:8cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
   .secret b{font:700 12.5cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
   .secret small{font:700 3.3cqw/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 
-  .dress{margin-top:12cqw;display:flex;flex-direction:column;align-items:center;gap:2.8cqw}
+  .dress{margin-top:9cqw;display:flex;flex-direction:column;align-items:center;gap:2.8cqw}
   .dress-title{font:600 2.6cqw/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:rgba(251,247,236,.92)}
   .swatches{display:flex;gap:2.4cqw;justify-content:center}
   .sw{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;width:13cqw;
@@ -126,6 +126,11 @@
   .sw.no i{background:#c4161f;position:relative;overflow:hidden}
   .sw.no i::after{content:"";position:absolute;left:50%;top:-15%;width:2.5px;height:130%;background:#fff;transform:translateX(-50%) rotate(45deg)}
   .sw.no span{font-weight:700}
+  .nored{margin-top:4.5cqw;display:inline-flex;align-items:center;gap:2.6cqw;padding:3cqw 5.6cqw;border-radius:999px;
+         background:rgba(0,0,0,.55);border:1.5px solid var(--gold);box-shadow:0 0 18px rgba(230,192,120,.4),inset 0 0 12px rgba(230,192,120,.12)}
+  .nored i{display:block;flex:none;width:5.6cqw;height:5.6cqw;border-radius:50%;background:#d11d28;border:1.5px solid #fff;position:relative;overflow:hidden}
+  .nored i::after{content:"";position:absolute;left:50%;top:-15%;width:2px;height:130%;background:#fff;transform:translateX(-50%) rotate(45deg)}
+  .nored span{font:700 3.8cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
   .sw span{font:600 2.3cqw/1.25 var(--sans);letter-spacing:.05em;color:var(--ivory);text-transform:uppercase}
 
   /* ---------- VIP gate ---------- */
@@ -254,6 +259,7 @@
     <div class="dress">
       <div class="rise dress-title" id="dressTitle">Dress code</div>
       <div class="swatches" id="swatches"></div>
+      <div class="rise nored" id="noRed"><i aria-hidden="true"></i><span>Strictly no red</span></div>
     </div>
   </div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -310,13 +316,12 @@ const INVITE = {
     "Sa dulo po ang bahay namin."
   ],
   mapQuery: "Centraza Village covered court Pamplona Uno Las Piñas",
-  hour: "3:00", ampm: "PM",
+  hour: "4:00", ampm: "PM",
   note: "Please arrive before 3:00 PM so we can all be in place.",
   secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
   colors: [                               // dress code: guests wear any of these
     { label: "Sunshine Yellow", hex: "#f7d23e" },
-    { label: "Antique Gold",    hex: "#c4932a" },
-    { label: "Strictly no red", no: true }
+    { label: "Antique Gold",    hex: "#c4932a" }
   ]
 };
 /* ================================================== */
@@ -575,7 +580,7 @@ INVITE.colors.forEach(c => {
 });
 
 /* ---------- Sequence ---------- */
-const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick'};
+const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick', noRed: 'secret'};
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); }); Sound.play('swish'); };
 let run = 0;
@@ -599,6 +604,7 @@ async function sequence(){
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle'); $('skip').classList.remove('show');   // fade Skip away before the dress code shows, so they never overlap
   let si = 0; for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); Sound.sparkle(si++); }
+  if (!await go(500)) return;  show('noRed');
   if (!await go(1800)) return; $('replay').classList.add('show');
 }
 
