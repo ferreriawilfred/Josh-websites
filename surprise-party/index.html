@@ -54,11 +54,10 @@
   .hush .rise.in{transform:none}
   .hush .rise.out{opacity:0;filter:blur(10px);transform:translateY(-6px) scale(.98)}
 
-  .eyebrow{font:600 3.5cqw/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
   .title{margin-top:5cqw;font:700 15.5cqw/1.05 var(--script);color:var(--ivory);
          text-shadow:0 0 18px rgba(120,220,230,.28),0 2px 6px rgba(0,0,0,.4)}
   .title span{display:block;white-space:nowrap}
-  .title #t2{font-size:7.6cqw;margin-top:1.5cqw;font-weight:600;opacity:.95}
+  .title #t2{font:600 3.2cqw/1.2 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:4cqw;text-shadow:none}
 
   .row{margin-top:12cqw;width:100%;display:grid;grid-template-columns:23cqw 1.5px 1fr 1.5px 23cqw;column-gap:2.4cqw;align-items:center;font-family:var(--sans)}
   .vr{height:13.5cqw;background:linear-gradient(transparent,var(--gold),transparent);transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -69,13 +68,12 @@
   .day{font:700 8.6cqw/1 var(--sans);color:var(--gold);margin-top:1.2cqw}
   .small{font:600 2.4cqw/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);opacity:.85;margin-top:1.4cqw;white-space:nowrap}
   .venue{font:600 3.4cqw/1.4 var(--sans);color:var(--ivory)}
-  .venue-sub{font:500 2.4cqw/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:1.4cqw}
+  .venue-sub{font:500 1.9cqw/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:1.4cqw}
   .hour{font:700 6.8cqw/1 var(--sans);color:var(--gold);letter-spacing:-.01em}
   .ampm{font:700 3.1cqw/1 var(--sans);letter-spacing:.2em;color:var(--ivory);margin-top:1.4cqw}
 
-  .note{text-wrap:balance;margin-top:11cqw;max-width:90cqw;font:500 3.3cqw/1.7 var(--sans);letter-spacing:.02em;color:var(--gold)}
 
-  .dirbtn{margin-top:7cqw;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:2cqw;
+  .dirbtn{margin-top:12cqw;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:2cqw;
           font:600 3cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);
           background:rgba(230,192,120,.08);border:1px solid rgba(230,192,120,.75);border-radius:999px;padding:3.2cqw 6cqw;min-height:11cqw;
           -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
@@ -93,6 +91,7 @@
   .panel h2{font:700 6.6cqw/1.1 var(--script);color:var(--ivory);text-align:center}
   .addr{margin-top:4cqw;text-align:center;font:600 3.7cqw/1.5 var(--sans)}
   .addr small{display:block;font:500 3.2cqw/1.5 var(--sans);color:var(--gold);letter-spacing:.04em}
+  .arrive{margin:5cqw auto 0;max-width:80cqw;text-align:center;font:600 3.5cqw/1.5 var(--sans);color:var(--gold-hi);background:rgba(230,192,120,.12);border:1px solid rgba(230,192,120,.5);border-radius:3cqw;padding:3.4cqw 4cqw}
   .steps{margin-top:5cqw;list-style:none;display:flex;flex-direction:column;gap:3.4cqw}
   .steps li{display:grid;grid-template-columns:7cqw 1fr;gap:3cqw;font:500 3.4cqw/1.55 var(--sans);color:rgba(251,247,236,.95)}
   .steps b{display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:var(--gold);color:#2a1c00;font:700 3.2cqw/1 var(--sans)}
@@ -211,7 +210,6 @@
   </div>
 
   <div class="content">
-    <div class="rise eyebrow" id="eyebrow">You are invited to</div>
     <h1 class="rise title" id="title"><span id="t1"></span><span id="t2"></span></h1>
 
     <div class="row">
@@ -232,8 +230,6 @@
       </div>
     </div>
 
-    <p class="rise note" id="note"></p>
-
     <button class="rise dirbtn" id="dirBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
       <span>How to get there</span>
@@ -251,6 +247,7 @@
       <div class="grab" aria-hidden="true"></div>
       <h2 id="sheetTitle">How to get there</h2>
       <p class="addr" id="addr"></p>
+      <p class="arrive" id="arrive"></p>
       <ol class="steps" id="steps"></ol>
       <a class="maplink" id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
       <button class="sheetclose" id="sheetClose" type="button">Close</button>
@@ -545,7 +542,7 @@ $('t1').textContent = INVITE.line1; $('t2').textContent = INVITE.line2;
 $('month').textContent = INVITE.month; $('day').textContent = INVITE.day; $('dowYear').textContent = INVITE.dowYear;
 $('venue').textContent = INVITE.venue; $('venueSub').textContent = INVITE.venueSub;
 $('hour').textContent = INVITE.hour; $('ampm').textContent = INVITE.ampm;
-$('note').textContent = INVITE.note;
+$('arrive').textContent = INVITE.note;
 $('addr').innerHTML = INVITE.address + '<small>' + INVITE.addressSub + '</small>';
 $('steps').innerHTML = INVITE.directions.map((d, i) => '<li><b>' + (i + 1) + '</b><span>' + d + '</span></li>').join('');
 $('mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(INVITE.mapQuery);
@@ -561,7 +558,7 @@ INVITE.colors.forEach(c => {
 });
 
 /* ---------- Sequence ---------- */
-const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', eyebrow: 'soft', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', note: 'soft', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick'};
+const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick'};
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); }); Sound.play('swish'); };
 let run = 0;
@@ -575,15 +572,13 @@ async function sequence(){
   if (!await go(1300)) return; show('itsa');
   if (!await go(700)) return;  show('surp');
   if (!await go(2300)) return; hide('shhh', 'itsa', 'surp');
-  if (!await go(1000)) return; show('eyebrow');
-  if (!await go(700)) return;  show('title');
+  if (!await go(1000)) return; show('title');
   if (!await go(1500)) return; show('cDate');
   if (!await go(500)) return;  show('vr1');
   if (!await go(300)) return;  show('cVenue');
   if (!await go(500)) return;  show('vr2');
   if (!await go(300)) return;  show('cTime');
-  if (!await go(1200)) return; show('note');
-  if (!await go(700)) return;  show('dirBtn');
+  if (!await go(1300)) return; show('dirBtn');
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
   let si = 0; for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); Sound.sparkle(si++); }
