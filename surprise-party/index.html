@@ -100,13 +100,13 @@
            color:#2a1c00;background:linear-gradient(135deg,#f9e9b3,#e6c078 50%,#c99a45);border-radius:999px;padding:4.4cqw 6cqw}
   .sheetclose{display:block;margin:4cqw auto 0;background:none;border:0;cursor:pointer;color:var(--gold);font:600 3cqw/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:3cqw}
 
-  .skip{position:absolute;z-index:6;left:50%;bottom:max(7%,calc(24px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%) translateY(8px);
+  .skip{position:absolute;z-index:6;left:50%;bottom:max(3.2%,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%) translateY(8px);
         display:inline-flex;align-items:center;gap:1.8cqw;white-space:nowrap;
         font:600 2.9cqw/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(246,227,161,.9);cursor:pointer;
         background:rgba(10,2,4,.38);border:1px solid rgba(230,192,120,.45);border-radius:999px;padding:3cqw 5.4cqw;min-height:44px;
         -webkit-tap-highlight-color:transparent;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-        opacity:0;pointer-events:none;transition:opacity .8s ease,transform .8s ease,background .3s,color .3s}
-  .skip.show{opacity:.85;pointer-events:auto;transform:translateX(-50%)}
+        opacity:0;pointer-events:none;transition:opacity 1.4s ease,transform .8s ease,background .3s,color .3s}
+  .skip.show{opacity:.85;pointer-events:auto;transform:translateX(-50%);transition:opacity .8s ease,transform .8s ease,background .3s,color .3s}
   .skip svg{width:3cqw;height:3cqw;flex:none}
   .skip:hover,.skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none;opacity:1}
   .skip:active{transform:translateX(-50%) scale(.96)}
@@ -597,9 +597,9 @@ async function sequence(){
   if (!await go(300)) return;  show('cTime');
   if (!await go(1300)) return; show('dirBtn');
   if (!await go(900)) return;  show('secret');
-  if (!await go(1100)) return; show('dressTitle');
+  if (!await go(1100)) return; show('dressTitle'); $('skip').classList.remove('show');   // fade Skip away before the dress code shows, so they never overlap
   let si = 0; for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); Sound.sparkle(si++); }
-  if (!await go(1800)) return; $('skip').classList.remove('show'); $('replay').classList.add('show');
+  if (!await go(1800)) return; $('replay').classList.add('show');
 }
 
 $('tap').addEventListener('click', () => {
