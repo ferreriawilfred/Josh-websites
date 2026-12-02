@@ -68,6 +68,14 @@
 #inv-root .iv-maplink{display:block;margin-top:6cqw;text-align:center;text-decoration:none;font:700 3.2cqw/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
            color:#2a1c00;background:linear-gradient(135deg,#f9e9b3,#e6c078 50%,#c99a45);border-radius:999px;padding:4.4cqw 6cqw}
 #inv-root .iv-sheetclose{display:block;margin:4cqw auto 0;background:none;border:0;cursor:pointer;color:var(--gold);font:600 3cqw/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:3cqw}
+#inv-root .iv-skip{position:absolute;z-index:6;top:max(14px,env(safe-area-inset-top,0px));right:4cqw;display:inline-flex;align-items:center;gap:1.6cqw;
+        font:600 2.8cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);cursor:pointer;
+        background:rgba(12,2,4,.5);border:1px solid rgba(230,192,120,.6);border-radius:999px;padding:2.8cqw 4.2cqw;min-height:40px;
+        -webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+        opacity:0;pointer-events:none;transition:opacity .6s ease,background .3s,color .3s}
+#inv-root .iv-skip.iv-show{opacity:1;pointer-events:auto}
+#inv-root .iv-skip svg{width:3.4cqw;height:3.4cqw;flex:none}
+#inv-root .iv-skip:hover, #inv-root .iv-skip:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
 #inv-root .iv-secret{margin-top:10cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
 #inv-root .iv-secret b{font:700 12.5cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
 #inv-root .iv-secret small{font:700 3.3cqw/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -144,7 +152,7 @@
 @keyframes tapshine{0%,55%{left:-40%}100%{left:130%}}
 @keyframes badgeglow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,192,120,.25))}50%{filter:drop-shadow(0 0 16px rgba(246,227,161,.75))}}
 @keyframes breathe{50%{opacity:.7;transform:translateX(-50%) scale(1.03)}}
-@media (prefers-reduced-motion:reduce){#inv-root .iv-rise, #inv-root .iv-col, #inv-root .iv-vr, #inv-root .iv-sw, #inv-root .iv-half, #inv-root .iv-badge, #inv-root .iv-sheet, #inv-root .iv-panel{transition-duration:.01s!important}
+@media (prefers-reduced-motion:reduce){#inv-root .iv-rise, #inv-root .iv-col, #inv-root .iv-vr, #inv-root .iv-sw, #inv-root .iv-half, #inv-root .iv-badge, #inv-root .iv-sheet, #inv-root .iv-panel, #inv-root .iv-skip{transition-duration:.01s!important}
 #inv-root .iv-tap, #inv-root .iv-tap::before, #inv-root .iv-badge svg{animation:none!important}}
 </style>
 <div id="inv-root">
@@ -201,6 +209,10 @@
       <button class="iv-sheetclose" id="sheetClose" type="button">Close</button>
     </div>
   </div>
+  <button class="iv-skip" id="skip" type="button" aria-label="Skip to the invitation">
+    <span>Skip</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg>
+  </button>
   <button class="iv-replay" id="replay" type="button">Watch again</button>
 
   <div class="iv-gate" id="gate">
@@ -510,26 +522,16 @@ const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate:
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('iv-out'); e.classList.add('iv-in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('iv-in'); e.classList.add('iv-out'); }); Sound.play('swish'); };
 let run = 0;
-const SEEN_KEY = 'myrnaInviteSeen';
-let seen = false;
-try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}   // some in-app browsers block storage; then the full animation always plays
-
-// shows the finished invitation at once (used for returning visitors)
-function showAll(){
-  document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => { e.classList.remove('iv-out'); e.classList.add('iv-in'); });
-  ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('iv-in', 'iv-out'));
-  $('replay').classList.add('iv-show');
-}
 
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
   document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => e.classList.remove('iv-in', 'iv-out'));
-  $('replay').classList.remove('iv-show');
+  $('replay').classList.remove('iv-show'); $('skip').classList.remove('iv-show');
 
   if (!await go(500)) return;  show('shhh');
   if (!await go(1300)) return; show('itsa');
   if (!await go(700)) return;  show('surp');
-  if (!await go(2300)) return; hide('shhh', 'itsa', 'surp');
+  if (!await go(2300)) return; hide('shhh', 'itsa', 'surp'); $('skip').classList.add('iv-show');   // the Skip button appears once the intro is done
   if (!await go(1000)) return; show('title');
   if (!await go(1500)) return; show('cDate');
   if (!await go(500)) return;  show('vr1');
@@ -540,16 +542,22 @@ async function sequence(){
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
   let si = 0; for (const sw of document.querySelectorAll('.iv-sw')) { if (!await go(300)) return; sw.classList.add('iv-in'); Sound.sparkle(si++); }
-  if (!await go(1800)) return; $('replay').classList.add('iv-show');
-  try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}   // remember that this visitor watched it all
+  if (!await go(1800)) return; $('skip').classList.remove('iv-show'); $('replay').classList.add('iv-show');
 }
 
 $('tap').addEventListener('click', () => {
   const gate = $('gate'); gate.classList.add('iv-go');
   Sound.start();
-  setTimeout(seen ? showAll : sequence, 1100);
+  setTimeout(sequence, 1100);
   setTimeout(() => gate.classList.add('iv-done'), 1800);
 });
 $('replay').addEventListener('click', sequence);
+$('skip').addEventListener('click', () => {
+  run++;                                   // cancel the running sequence
+  document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => { e.classList.remove('iv-out'); e.classList.add('iv-in'); });
+  ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('iv-in', 'iv-out'));   // intro words stay hidden
+  Sound.play('swish');
+  $('skip').classList.remove('iv-show'); $('replay').classList.add('iv-show');
+});
 })();
 </script>

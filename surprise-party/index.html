@@ -100,6 +100,15 @@
            color:#2a1c00;background:linear-gradient(135deg,#f9e9b3,#e6c078 50%,#c99a45);border-radius:999px;padding:4.4cqw 6cqw}
   .sheetclose{display:block;margin:4cqw auto 0;background:none;border:0;cursor:pointer;color:var(--gold);font:600 3cqw/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:3cqw}
 
+  .skip{position:absolute;z-index:6;top:max(14px,env(safe-area-inset-top,0px));right:4cqw;display:inline-flex;align-items:center;gap:1.6cqw;
+        font:600 2.8cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);cursor:pointer;
+        background:rgba(12,2,4,.5);border:1px solid rgba(230,192,120,.6);border-radius:999px;padding:2.8cqw 4.2cqw;min-height:40px;
+        -webkit-tap-highlight-color:transparent;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+        opacity:0;pointer-events:none;transition:opacity .6s ease,background .3s,color .3s}
+  .skip.show{opacity:1;pointer-events:auto}
+  .skip svg{width:3.4cqw;height:3.4cqw;flex:none}
+  .skip:hover,.skip:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+
   .secret{margin-top:10cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
   .secret b{font:700 12.5cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
   .secret small{font:700 3.3cqw/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -198,7 +207,7 @@
   @keyframes badgeglow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,192,120,.25))}50%{filter:drop-shadow(0 0 16px rgba(246,227,161,.75))}}
   @keyframes breathe{50%{opacity:.7;transform:translateX(-50%) scale(1.03)}}
   @media (prefers-reduced-motion:reduce){
-    .rise,.col,.vr,.sw,.half,.badge,.sheet,.panel{transition-duration:.01s!important}.tap,.tap::before,.badge svg{animation:none!important}
+    .rise,.col,.vr,.sw,.half,.badge,.sheet,.panel,.skip{transition-duration:.01s!important}.tap,.tap::before,.badge svg{animation:none!important}
   }
 </style>
 </head>
@@ -256,6 +265,10 @@
       <button class="sheetclose" id="sheetClose" type="button">Close</button>
     </div>
   </div>
+  <button class="skip" id="skip" type="button" aria-label="Skip to the invitation">
+    <span>Skip</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg>
+  </button>
   <button class="replay" id="replay" type="button">Watch again</button>
 
   <div class="gate" id="gate">
@@ -564,26 +577,16 @@ const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate:
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); }); Sound.play('swish'); };
 let run = 0;
-const SEEN_KEY = 'myrnaInviteSeen';
-let seen = false;
-try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}   // some in-app browsers block storage; then the full animation always plays
-
-// shows the finished invitation at once (used for returning visitors)
-function showAll(){
-  document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => { e.classList.remove('out'); e.classList.add('in'); });
-  ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('in', 'out'));
-  $('replay').classList.add('show');
-}
 
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
   document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => e.classList.remove('in', 'out'));
-  $('replay').classList.remove('show');
+  $('replay').classList.remove('show'); $('skip').classList.remove('show');
 
   if (!await go(500)) return;  show('shhh');
   if (!await go(1300)) return; show('itsa');
   if (!await go(700)) return;  show('surp');
-  if (!await go(2300)) return; hide('shhh', 'itsa', 'surp');
+  if (!await go(2300)) return; hide('shhh', 'itsa', 'surp'); $('skip').classList.add('show');   // the Skip button appears once the intro is done
   if (!await go(1000)) return; show('title');
   if (!await go(1500)) return; show('cDate');
   if (!await go(500)) return;  show('vr1');
@@ -594,17 +597,23 @@ async function sequence(){
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
   let si = 0; for (const sw of document.querySelectorAll('.sw')) { if (!await go(300)) return; sw.classList.add('in'); Sound.sparkle(si++); }
-  if (!await go(1800)) return; $('replay').classList.add('show');
-  try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}   // remember that this visitor watched it all
+  if (!await go(1800)) return; $('skip').classList.remove('show'); $('replay').classList.add('show');
 }
 
 $('tap').addEventListener('click', () => {
   const gate = $('gate'); gate.classList.add('go');
   Sound.start();
-  setTimeout(seen ? showAll : sequence, 1100);
+  setTimeout(sequence, 1100);
   setTimeout(() => gate.classList.add('done'), 1800);
 });
 $('replay').addEventListener('click', sequence);
+$('skip').addEventListener('click', () => {
+  run++;                                   // cancel the running sequence
+  document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => { e.classList.remove('out'); e.classList.add('in'); });
+  ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('in', 'out'));   // intro words stay hidden
+  Sound.play('swish');
+  $('skip').classList.remove('show'); $('replay').classList.add('show');
+});
 
 
 </script>
