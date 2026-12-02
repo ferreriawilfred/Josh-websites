@@ -45,6 +45,30 @@
 #inv-root .iv-hour{font:700 6.8cqw/1 var(--sans);color:var(--gold);letter-spacing:-.01em}
 #inv-root .iv-ampm{font:700 3.1cqw/1 var(--sans);letter-spacing:.2em;color:var(--ivory);margin-top:1.4cqw}
 #inv-root .iv-note{margin-top:11cqw;max-width:90cqw;font:500 3.3cqw/1.7 var(--sans);letter-spacing:.02em;color:var(--gold)}
+#inv-root .iv-dirbtn{margin-top:7cqw;pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;gap:2cqw;
+          font:600 3cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);
+          background:rgba(230,192,120,.08);border:1px solid rgba(230,192,120,.75);border-radius:999px;padding:3.2cqw 6cqw;min-height:11cqw;
+          -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
+#inv-root .iv-dirbtn svg{width:4.2cqw;height:4.2cqw;flex:none}
+#inv-root .iv-dirbtn:hover, #inv-root .iv-dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+#inv-root .iv-sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(2,12,16,.62);
+         backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+#inv-root .iv-sheet.iv-show{opacity:1;visibility:visible;transition:opacity .4s ease}
+#inv-root .iv-panel{width:100%;max-height:88%;overflow-y:auto;background:linear-gradient(#0c3340,#06222b);border-top:1px solid rgba(230,192,120,.6);
+         border-radius:6cqw 6cqw 0 0;padding:7cqw 7cqw calc(7cqw + env(safe-area-inset-bottom,0px));color:var(--ivory);
+         transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);text-align:left}
+#inv-root .iv-sheet.iv-show .iv-panel{transform:none}
+#inv-root .iv-grab{width:12cqw;height:1.2cqw;border-radius:2cqw;background:rgba(230,192,120,.5);margin:0 auto 5cqw}
+#inv-root .iv-panel h2{font:700 6.6cqw/1.1 var(--script);color:var(--ivory);text-align:center}
+#inv-root .iv-addr{margin-top:4cqw;text-align:center;font:600 3.7cqw/1.5 var(--sans)}
+#inv-root .iv-addr small{display:block;font:500 3.2cqw/1.5 var(--sans);color:var(--gold);letter-spacing:.04em}
+#inv-root .iv-steps{margin-top:5cqw;list-style:none;display:flex;flex-direction:column;gap:3.4cqw}
+#inv-root .iv-steps li{display:grid;grid-template-columns:7cqw 1fr;gap:3cqw;font:500 3.4cqw/1.55 var(--sans);color:rgba(251,247,236,.95)}
+#inv-root .iv-steps b{display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:var(--gold);color:#2a1c00;font:700 3.2cqw/1 var(--sans)}
+#inv-root .iv-steps em{font-style:normal;font-weight:700;color:var(--gold-hi)}
+#inv-root .iv-maplink{display:block;margin-top:6cqw;text-align:center;text-decoration:none;font:700 3.2cqw/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+           color:#2a1c00;background:linear-gradient(135deg,#f9e9b3,#e6c078 50%,#c99a45);border-radius:999px;padding:4.4cqw 6cqw}
+#inv-root .iv-sheetclose{display:block;margin:4cqw auto 0;background:none;border:0;cursor:pointer;color:var(--gold);font:600 3cqw/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:3cqw}
 #inv-root .iv-secret{margin-top:10cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
 #inv-root .iv-secret b{font:700 12.5cqw/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
 #inv-root .iv-secret small{font:700 3.3cqw/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
@@ -118,7 +142,7 @@
 @keyframes tapshine{0%,55%{left:-40%}100%{left:130%}}
 @keyframes badgeglow{0%,100%{filter:drop-shadow(0 0 4px rgba(230,192,120,.25))}50%{filter:drop-shadow(0 0 16px rgba(246,227,161,.75))}}
 @keyframes breathe{50%{opacity:.7;transform:translateX(-50%) scale(1.03)}}
-@media (prefers-reduced-motion:reduce){#inv-root .iv-rise, #inv-root .iv-col, #inv-root .iv-vr, #inv-root .iv-sw, #inv-root .iv-half, #inv-root .iv-badge{transition-duration:.01s!important}
+@media (prefers-reduced-motion:reduce){#inv-root .iv-rise, #inv-root .iv-col, #inv-root .iv-vr, #inv-root .iv-sw, #inv-root .iv-half, #inv-root .iv-badge, #inv-root .iv-sheet, #inv-root .iv-panel{transition-duration:.01s!important}
 #inv-root .iv-tap, #inv-root .iv-tap::before, #inv-root .iv-badge svg{animation:none!important}}
 </style>
 <div id="inv-root">
@@ -155,11 +179,26 @@
 
     <p class="iv-rise iv-note" id="note"></p>
 
+    <button class="iv-rise iv-dirbtn" id="dirBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      <span>How to get there</span>
+    </button>
+
     <div class="iv-rise iv-secret" id="secret"><b id="secretMain"></b><small id="secretSub"></small></div>
 
     <div class="iv-dress">
       <div class="iv-rise iv-dress-title" id="dressTitle">Dress code</div>
       <div class="iv-swatches" id="swatches"></div>
+    </div>
+  </div>
+  <div class="iv-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="iv-panel">
+      <div class="iv-grab" aria-hidden="true"></div>
+      <h2 id="sheetTitle">How to get there</h2>
+      <p class="iv-addr" id="addr"></p>
+      <ol class="iv-steps" id="steps"></ol>
+      <a class="iv-maplink" id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button class="iv-sheetclose" id="sheetClose" type="button">Close</button>
     </div>
   </div>
   <button class="iv-replay" id="replay" type="button">Watch again</button>
@@ -193,7 +232,15 @@ const INVITE = {
   line1: "Myrna Sayo's",
   line2: "60th Birthday Party",
   month: "December", day: "19", dowYear: "Sat · 2026",
-  venue: "Venue to be announced", venueSub: "Details to follow",
+  venue: "Centraza Village Covered Court", venueSub: "Las Piñas City",
+  address: "Centraza Village Covered Court", addressSub: "Bgy. Pamplona Uno, Las Piñas, Metro Manila",
+  directions: [
+    "Landmark: enter <em>Burgos St.</em> at the <em>Shell</em> station. <em>Kanto Dali</em> is behind the Shell.",
+    "Commuters: take a sidecar going in. The fare is only <em>₱13</em> or lower. You can also walk in.",
+    "At the end of Burgos St. is the <em>Centraza gate</em>. Go in and turn <em>right</em>. You will see the covered court.",
+    "Our house is at the very end."
+  ],
+  mapQuery: "Centraza Village covered court Pamplona Uno Las Piñas",
   hour: "5:00", ampm: "PM",
   note: "Join us to celebrate Myrna's 60th birthday.",
   secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
@@ -445,6 +492,13 @@ $('month').textContent = INVITE.month; $('day').textContent = INVITE.day; $('dow
 $('venue').textContent = INVITE.venue; $('venueSub').textContent = INVITE.venueSub;
 $('hour').textContent = INVITE.hour; $('ampm').textContent = INVITE.ampm;
 $('note').textContent = INVITE.note;
+$('addr').innerHTML = INVITE.address + '<small>' + INVITE.addressSub + '</small>';
+$('steps').innerHTML = INVITE.directions.map((d, i) => '<li><b>' + (i + 1) + '</b><span>' + d + '</span></li>').join('');
+$('mapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(INVITE.mapQuery);
+const sheet = $('sheet');
+$('dirBtn').addEventListener('click', () => sheet.classList.add('iv-show'));
+$('sheetClose').addEventListener('click', () => sheet.classList.remove('iv-show'));
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('iv-show'); });
 $('secretMain').textContent = INVITE.secret; $('secretSub').textContent = INVITE.secretSub;
 INVITE.colors.forEach(c => {
   const d = document.createElement('div'); d.className = 'iv-sw';
@@ -453,7 +507,7 @@ INVITE.colors.forEach(c => {
 });
 
 /* ---------- Sequence ---------- */
-const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', eyebrow: 'soft', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', note: 'soft', secret: 'secret', dressTitle: 'tick'};
+const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', eyebrow: 'soft', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', note: 'soft', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick'};
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('iv-out'); e.classList.add('iv-in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('iv-in'); e.classList.add('iv-out'); }); Sound.play('swish'); };
 let run = 0;
@@ -475,6 +529,7 @@ async function sequence(){
   if (!await go(500)) return;  show('vr2');
   if (!await go(300)) return;  show('cTime');
   if (!await go(1200)) return; show('note');
+  if (!await go(700)) return;  show('dirBtn');
   if (!await go(900)) return;  show('secret');
   if (!await go(1100)) return; show('dressTitle');
   let si = 0; for (const sw of document.querySelectorAll('.iv-sw')) { if (!await go(300)) return; sw.classList.add('iv-in'); Sound.sparkle(si++); }
