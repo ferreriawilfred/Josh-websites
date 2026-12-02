@@ -528,11 +528,11 @@ async function sequence(){
   document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => e.classList.remove('iv-in', 'iv-out'));
   $('replay').classList.remove('iv-show'); $('skip').classList.remove('iv-show');
 
-  if (!await go(500)) return;  show('shhh');
-  if (!await go(1300)) return; show('itsa');
-  if (!await go(700)) return;  show('surp');
-  if (!await go(2300)) return; hide('shhh', 'itsa', 'surp'); $('skip').classList.add('iv-show');   // the Skip button appears once the intro is done
-  if (!await go(1000)) return; show('title');
+  if (!await go(300)) return;  show('shhh');
+  if (!await go(850)) return;  show('itsa');
+  if (!await go(450)) return;  show('surp');
+  if (!await go(1500)) return; hide('shhh', 'itsa', 'surp'); $('skip').classList.add('iv-show');   // the Skip button appears once the intro is done
+  if (!await go(700)) return;  show('title');
   if (!await go(1500)) return; show('cDate');
   if (!await go(500)) return;  show('vr1');
   if (!await go(300)) return;  show('cVenue');
