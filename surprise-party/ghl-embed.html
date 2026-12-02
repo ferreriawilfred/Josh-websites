@@ -510,6 +510,16 @@ const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate:
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('iv-out'); e.classList.add('iv-in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('iv-in'); e.classList.add('iv-out'); }); Sound.play('swish'); };
 let run = 0;
+const SEEN_KEY = 'myrnaInviteSeen';
+let seen = false;
+try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}   // some in-app browsers block storage; then the full animation always plays
+
+// shows the finished invitation at once (used for returning visitors)
+function showAll(){
+  document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => { e.classList.remove('iv-out'); e.classList.add('iv-in'); });
+  ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('iv-in', 'iv-out'));
+  $('replay').classList.add('iv-show');
+}
 
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
@@ -531,12 +541,13 @@ async function sequence(){
   if (!await go(1100)) return; show('dressTitle');
   let si = 0; for (const sw of document.querySelectorAll('.iv-sw')) { if (!await go(300)) return; sw.classList.add('iv-in'); Sound.sparkle(si++); }
   if (!await go(1800)) return; $('replay').classList.add('iv-show');
+  try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}   // remember that this visitor watched it all
 }
 
 $('tap').addEventListener('click', () => {
   const gate = $('gate'); gate.classList.add('iv-go');
   Sound.start();
-  setTimeout(sequence, 1100);
+  setTimeout(seen ? showAll : sequence, 1100);
   setTimeout(() => gate.classList.add('iv-done'), 1800);
 });
 $('replay').addEventListener('click', sequence);
