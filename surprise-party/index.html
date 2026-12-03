@@ -170,7 +170,7 @@
   .badge svg{display:block;width:100%;height:auto}
   .tap{
     position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
-    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
+    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))))))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
     background:rgba(30,0,6,.45);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;
@@ -622,11 +622,10 @@ INVITE.colors.forEach(c => {
 const SFX = {shhh: 'hush', itsa: 'tick', surp: 'impact', title: 'chime0', cDate: 'chime1', cVenue: 'chime2', cTime: 'chime3', dirBtn: 'tick', secret: 'secret', dressTitle: 'tick', noRed: 'secret'};
 const show = (...ids) => ids.forEach(i => { const e = $(i); e.classList.remove('out'); e.classList.add('in'); if (SFX[i]) Sound.play(SFX[i]); });
 const hide = (...ids) => { ids.forEach(i => { const e = $(i); e.classList.remove('in'); e.classList.add('out'); }); Sound.play('swish'); };
-let run = 0, skipTimer = 0;
+let run = 0;
 
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
-  clearTimeout(skipTimer);
   document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => { e.style.transitionDelay = ''; e.classList.remove('in', 'out'); });
   $('replay').classList.remove('show'); $('skip').classList.remove('show', 'hit');
 
@@ -657,16 +656,12 @@ $('tap').addEventListener('click', () => {
 $('replay').addEventListener('click', sequence);
 $('skip').addEventListener('click', () => {
   run++;                                   // cancel the running sequence
-  const items = [...document.querySelectorAll('.rise,.col,.vr,.sw')];
-  const pending = items.filter(e => !e.classList.contains('in'));
-  // everything fades in one after another, quickly but smoothly (about 1.5 seconds in total)
-  pending.forEach((e, k) => { e.style.transitionDelay = (k * 0.1) + 's'; e.classList.remove('out'); e.classList.add('in'); });
+  // everything fades in together, smoothly
+  document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => { e.style.transitionDelay = ''; e.classList.remove('out'); e.classList.add('in'); });
   ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('in', 'out'));   // intro words stay hidden
   Sound.play('swish');
-  clearTimeout(skipTimer);
-  skipTimer = setTimeout(() => items.forEach(e => { e.style.transitionDelay = ''; }), pending.length * 100 + 1500);
   $('skip').classList.add('hit'); $('skip').classList.remove('show');
-  setTimeout(() => $('replay').classList.add('show'), pending.length * 100 + 600);
+  setTimeout(() => $('replay').classList.add('show'), 1000);
 });
 
 
