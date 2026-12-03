@@ -78,7 +78,8 @@
           background:rgba(230,192,120,.08);border:1px solid rgba(230,192,120,.75);border-radius:999px;padding:3.2cqw 6cqw;min-height:11cqw;
           -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
   .dirbtn svg{width:4.2cqw;height:4.2cqw;flex:none}
-  .dirbtn:hover,.dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+  .dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+  @media (hover:hover){.dirbtn:hover{background:var(--gold);color:#2a1c00}}
 
   .sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(8,1,3,.7);
          backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
@@ -108,7 +109,9 @@
         opacity:0;pointer-events:none;transition:opacity 1.4s ease,transform .8s ease,background .3s,color .3s}
   .skip.show{opacity:.85;pointer-events:auto;transform:translateX(-50%);transition:opacity .8s ease,transform .8s ease,background .3s,color .3s}
   .skip svg{width:3cqw;height:3cqw;flex:none}
-  .skip:hover,.skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none;opacity:1}
+  .skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none}
+  @media (hover:hover){.skip.show:hover{background:rgba(230,192,120,.9);color:#2a1c00}}
+  .skip.hit{transition:opacity .15s ease}   /* tapped: vanish at once */
   .skip:active{transform:translateX(-50%) scale(.96)}
 
   .secret{margin-top:8cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
@@ -166,12 +169,13 @@
   .badge svg{display:block;width:100%;height:auto}
   .tap{
     position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
-    font:600 calc(3.4*var(--f,calc(1*var(--f,1cqw))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
+    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
     background:rgba(30,0,6,.45);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;
   }
-  .tap:hover,.tap:focus-visible{background:var(--gold);color:#032028;outline:none}
+  .tap:focus-visible{background:var(--gold);color:#032028;outline:none}
+  @media (hover:hover){.tap:hover{background:var(--gold);color:#032028}}
   .gate.go .badge{transform:translate(-50%,-50%) scale(1.25);opacity:0}
   .gate.go .tap{opacity:0;pointer-events:none;animation:none}
   .gate.go .half.l{transform:translateX(-102%)}
@@ -185,7 +189,8 @@
     opacity:0;pointer-events:none;transition:opacity 1s;
   }
   .replay.show{opacity:.9;pointer-events:auto}
-  .replay:hover,.replay:focus-visible{border-bottom-color:var(--gold);outline:none}
+  .replay:focus-visible{border-bottom-color:var(--gold);outline:none}
+  @media (hover:hover){.replay:hover{border-bottom-color:var(--gold)}}
 
   /* Bigger, brighter open button (thumb-friendly) */
   .tap{
@@ -621,7 +626,7 @@ let run = 0;
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
   document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => e.classList.remove('in', 'out'));
-  $('replay').classList.remove('show'); $('skip').classList.remove('show');
+  $('replay').classList.remove('show'); $('skip').classList.remove('show', 'hit');
 
   if (!await go(300)) return;  show('shhh');
   if (!await go(850)) return;  show('itsa');
@@ -653,7 +658,7 @@ $('skip').addEventListener('click', () => {
   document.querySelectorAll('.rise,.col,.vr,.sw').forEach(e => { e.classList.remove('out'); e.classList.add('in'); });
   ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('in', 'out'));   // intro words stay hidden
   Sound.play('swish');
-  $('skip').classList.remove('show'); $('replay').classList.add('show');
+  $('skip').classList.add('hit'); $('skip').classList.remove('show'); $('replay').classList.add('show');
 });
 
 

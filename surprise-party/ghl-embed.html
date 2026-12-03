@@ -48,7 +48,8 @@
           background:rgba(230,192,120,.08);border:1px solid rgba(230,192,120,.75);border-radius:999px;padding:3.2cqw 6cqw;min-height:11cqw;
           -webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
 #inv-root .iv-dirbtn svg{width:4.2cqw;height:4.2cqw;flex:none}
-#inv-root .iv-dirbtn:hover, #inv-root .iv-dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+#inv-root .iv-dirbtn:focus-visible{background:var(--gold);color:#2a1c00;outline:none}
+@media (hover:hover){#inv-root .iv-dirbtn:hover{background:var(--gold);color:#2a1c00}}
 #inv-root .iv-sheet{position:absolute;inset:0;z-index:8;display:flex;align-items:flex-end;background:rgba(8,1,3,.7);
          backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
 #inv-root .iv-sheet.iv-show{opacity:1;visibility:visible;transition:opacity .4s ease}
@@ -76,7 +77,9 @@
         opacity:0;pointer-events:none;transition:opacity 1.4s ease,transform .8s ease,background .3s,color .3s}
 #inv-root .iv-skip.iv-show{opacity:.85;pointer-events:auto;transform:translateX(-50%);transition:opacity .8s ease,transform .8s ease,background .3s,color .3s}
 #inv-root .iv-skip svg{width:3cqw;height:3cqw;flex:none}
-#inv-root .iv-skip:hover, #inv-root .iv-skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none;opacity:1}
+#inv-root .iv-skip:focus-visible{background:rgba(230,192,120,.9);color:#2a1c00;outline:none}
+@media (hover:hover){#inv-root .iv-skip.iv-show:hover{background:rgba(230,192,120,.9);color:#2a1c00}}
+#inv-root .iv-skip.iv-hit{transition:opacity .15s ease}
 #inv-root .iv-skip:active{transform:translateX(-50%) scale(.96)}
 #inv-root .iv-secret{margin-top:8cqw;display:flex;flex-direction:column;align-items:center;gap:2cqw}
 #inv-root .iv-secret b{font:700 calc(12.5*var(--f,1cqw))/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.55),0 0 34px rgba(230,192,120,.3)}
@@ -122,11 +125,12 @@
     transition:transform .8s ease,opacity .7s ease;}
 #inv-root .iv-badge svg{display:block;width:100%;height:auto}
 #inv-root .iv-tap{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
-    font:600 calc(3.4*var(--f,calc(1*var(--f,1cqw))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
+    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
     background:rgba(30,0,6,.45);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;}
-#inv-root .iv-tap:hover, #inv-root .iv-tap:focus-visible{background:var(--gold);color:#032028;outline:none}
+#inv-root .iv-tap:focus-visible{background:var(--gold);color:#032028;outline:none}
+@media (hover:hover){#inv-root .iv-tap:hover{background:var(--gold);color:#032028}}
 #inv-root .iv-gate.iv-go .iv-badge{transform:translate(-50%,-50%) scale(1.25);opacity:0}
 #inv-root .iv-gate.iv-go .iv-tap{opacity:0;pointer-events:none;animation:none}
 #inv-root .iv-gate.iv-go .iv-half.iv-l{transform:translateX(-102%)}
@@ -137,7 +141,8 @@
     background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:6px 2px;
     opacity:0;pointer-events:none;transition:opacity 1s;}
 #inv-root .iv-replay.iv-show{opacity:.9;pointer-events:auto}
-#inv-root .iv-replay:hover, #inv-root .iv-replay:focus-visible{border-bottom-color:var(--gold);outline:none}
+#inv-root .iv-replay:focus-visible{border-bottom-color:var(--gold);outline:none}
+@media (hover:hover){#inv-root .iv-replay:hover{border-bottom-color:var(--gold)}}
 #inv-root .iv-tap{bottom:9%;display:inline-flex;align-items:center;gap:2.8cqw;white-space:nowrap;
     padding:4.8cqw 9cqw;min-height:14.5cqw;border:0;border-radius:999px;overflow:hidden;
     font:700 calc(4.2*var(--f,1cqw))/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#2a1c00;
@@ -566,7 +571,7 @@ let run = 0;
 async function sequence(){
   const me = ++run, go = async ms => { await wait(ms); return me === run; };
   document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => e.classList.remove('iv-in', 'iv-out'));
-  $('replay').classList.remove('iv-show'); $('skip').classList.remove('iv-show');
+  $('replay').classList.remove('iv-show'); $('skip').classList.remove('iv-show', 'iv-hit');
 
   if (!await go(300)) return;  show('shhh');
   if (!await go(850)) return;  show('itsa');
@@ -598,7 +603,7 @@ $('skip').addEventListener('click', () => {
   document.querySelectorAll('.iv-rise,.iv-col,.iv-vr,.iv-sw').forEach(e => { e.classList.remove('iv-out'); e.classList.add('iv-in'); });
   ['shhh', 'itsa', 'surp'].forEach(i => $(i).classList.remove('iv-in', 'iv-out'));   // intro words stay hidden
   Sound.play('swish');
-  $('skip').classList.remove('iv-show'); $('replay').classList.add('iv-show');
+  $('skip').classList.add('iv-hit'); $('skip').classList.remove('iv-show'); $('replay').classList.add('iv-show');
 });
 })();
 </script>
