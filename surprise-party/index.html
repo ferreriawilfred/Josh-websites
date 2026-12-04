@@ -94,6 +94,7 @@
   .addr{margin-top:4cqw;text-align:center;font:600 calc(3.7*var(--f,1cqw))/1.5 var(--sans)}
   .addr small{display:block;font:500 calc(3.2*var(--f,1cqw))/1.5 var(--sans);color:var(--gold);letter-spacing:.04em}
   .arrive{margin:5cqw auto 0;max-width:80cqw;text-align:center;font:600 calc(3.5*var(--f,1cqw))/1.5 var(--sans);color:var(--gold-hi);background:rgba(230,192,120,.12);border:1px solid rgba(230,192,120,.5);border-radius:3cqw;padding:3.4cqw 4cqw}
+  .steps:empty{display:none}
   .steps{margin-top:5cqw;list-style:none;display:flex;flex-direction:column;gap:3.4cqw}
   .steps li{display:grid;grid-template-columns:7cqw 1fr;gap:3cqw;font:500 calc(3.4*var(--f,1cqw))/1.55 var(--sans);color:rgba(251,247,236,.95)}
   .steps b{display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:var(--gold);color:#2a1c00;font:700 calc(3.2*var(--f,1cqw))/1 var(--sans)}
@@ -170,7 +171,7 @@
   .badge svg{display:block;width:100%;height:auto}
   .tap{
     position:absolute;left:50%;bottom:11%;transform:translateX(-50%);
-    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))))))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
+    font:600 calc(3.4*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,calc(1*var(--f,1cqw))))))))))))))))/1 var(--caps);letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:var(--gold-hi);
     background:rgba(30,0,6,.45);border:1px solid var(--gold);padding:4.2cqw 8cqw;cursor:pointer;
     backdrop-filter:blur(2px);transition:background .3s,color .3s,opacity .5s;
     animation:breathe 2.4s ease-in-out infinite;
@@ -313,17 +314,12 @@ const INVITE = {
   line1: "Myrna Sayo's",
   line2: "60th Birthday Party",
   month: "December", day: "19", dowYear: "Sat · 2026",
-  venue: "Centraza Village Covered Court", venueSub: "Las Piñas City",
-  address: "Centraza Village Covered Court", addressSub: "Brgy. Pamplona Uno, Las Piñas, Metro Manila",
-  directions: [
-    "Landmark: pumasok sa <em>Burgos St.</em> sa may <em>Shell</em>. Nasa likod ng Shell ang <em>Kanto Dali</em>.",
-    "Kung commuter: sumakay ng sidecar papasok. <em>₱13</em> lang ang pamasahe o mas mababa pa. Pwede rin lakarin.",
-    "Sa dulo ng Burgos St. ang <em>gate ng Centraza</em>. Pumasok at <em>kumanan</em>. Kita na ang covered court.",
-    "Sa dulo po ang bahay namin."
-  ],
-  mapQuery: "Centraza Village covered court Pamplona Uno Las Piñas",
-  hour: "4:00", ampm: "PM",
-  note: "Please arrive before 4:00 PM so we can all be in place.",
+  venue: "Timoteo Paez Elementary School", venueSub: "710 Apelo Cruz St.",
+  address: "Timoteo Paez Elementary School", addressSub: "710 Apelo Cruz St.",
+  directions: [],                         // add steps here later if you want, one line each
+  mapQuery: "Timoteo Paez Elementary School 710 Apelo Cruz St",
+  hour: "12:00", ampm: "NN",
+  note: "Please arrive before 12:00 NN so we can all be in place.",
   secret: "Keep it a secret", secretSub: "Please don't tell Myrna",
   colors: [                               // dress code: guests wear any of these
     { label: "Sunshine Yellow", hex: "#f7d23e" },
