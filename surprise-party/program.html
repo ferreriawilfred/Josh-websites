@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tita Mina’s Master Program</title>
+<meta name="claude:search" content="A mobile program page for a 60th birthday party. It lists the day's schedule in three parts, from guest arrival to the closing, with who handles each segment and the trivia questions. Red and gold look with soft drifting glitter, read by scrolling. Also called a rundown or order of events.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one narrow centred column over the invitation's red ground. A gold timeline runs down each of the three parts. */
+  :root{
+    --ink:#080203; --wine:#4a0812; --ruby:#8a1224;
+    --ivory:#fbf7ec; --gold:#e6c078; --gold-hi:#f6e3a1; --gold-deep:#c99a45;
+    --script:"Dancing Script","Snell Roundhand",cursive;
+    --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--ivory);font:500 15px/1.5 var(--sans);
+       -webkit-text-size-adjust:100%;text-size-adjust:100%;
+       padding-block:44px 72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 18%,var(--ruby) 0%,var(--wine) 50%,#120306 100%)}
+  .bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .page{position:relative;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:30px;min-width:0}
+
+  .top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .eyebrow{margin:0;font:600 12px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  h1{margin:4px 0 0;font:700 clamp(58px,19vw,92px)/1 var(--script);color:var(--ivory);text-shadow:0 0 18px rgba(230,192,120,.3),0 2px 6px rgba(0,0,0,.45)}
+  .age{margin:0;font:600 14px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .when{margin:12px 0 0;font:600 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);opacity:.85}
+
+  .mc{text-align:center;padding:16px 12px;border-top:1px solid rgba(230,192,120,.5);border-bottom:1px solid rgba(230,192,120,.5);background:rgba(0,0,0,.22)}
+  .mc .label{margin:0;font:600 10.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .mc .who{margin:8px 0 0;font:700 32px/1.1 var(--script);color:var(--ivory)}
+  .setup{margin:-8px 0 0;text-align:center;font:500 12px/1.4 var(--sans);letter-spacing:.08em;color:var(--ivory);opacity:.7}
+  .setup span{font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-right:6px}
+
+  .rule{height:1.5px;width:44%;margin:2px auto;background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);position:relative}
+  .rule::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--gold-deep);transform:translate(-50%,-50%) rotate(45deg)}
+
+  .part{display:flex;flex-direction:column;gap:26px}
+  .part-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .part-no{font:700 44px/1 var(--script);color:var(--ivory);text-shadow:0 0 16px rgba(230,192,120,.3)}
+  .part-head h2{margin:0;font:700 13px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-wrap:balance;max-width:24em}
+  .part-time{margin:2px 0 0;font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--ivory);opacity:.85}
+
+  .timeline{list-style:none;margin:0;padding:0}
+  .item{display:grid;grid-template-columns:66px minmax(0,1fr)}
+  .item time{text-align:right;padding-right:18px;font:700 17px/1 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item time b{font-weight:700}
+  .item time small{display:block;margin-top:5px;font:600 10px/1 var(--sans);letter-spacing:.2em;color:var(--ivory);opacity:.85}
+  .item .body{position:relative;padding:0 0 28px 22px;border-left:1px solid rgba(230,192,120,.5);min-width:0}
+  .item:last-child .body{padding-bottom:0;border-left-color:transparent}
+  .item .body::before{content:"";position:absolute;left:-4.5px;top:3px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  .item h3{margin:0;font:600 15.5px/1.35 var(--sans);color:var(--ivory);text-wrap:balance}
+  .item .by{margin:5px 0 0;font:500 13.5px/1.4 var(--sans);color:var(--gold-hi)}
+  .item .note{margin:5px 0 0;font:500 12.5px/1.55 var(--sans);color:var(--ivory);opacity:.78}
+  .item.key h3{font-size:17px;color:var(--gold-hi)}
+  .item.key .body::before{width:11px;height:11px;left:-6px;top:2px;box-shadow:0 0 12px rgba(246,227,161,.7)}
+
+  .names{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .names li{padding:5px 11px;border:1px solid rgba(230,192,120,.45);border-radius:999px;background:rgba(0,0,0,.28);font:500 12.5px/1.3 var(--sans);color:var(--ivory)}
+
+  .qs{list-style:none;margin:10px 0 0;padding:0}
+  .qs li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid rgba(230,192,120,.28);font:500 13.5px/1.5 var(--sans)}
+  .qs li:last-child{border-bottom:1px solid rgba(230,192,120,.28)}
+  .qs b{font:700 12px/1.9 var(--sans);letter-spacing:.1em;color:var(--gold)}
+
+  @media (max-width:360px){.item{grid-template-columns:58px minmax(0,1fr)}.item time{padding-right:14px;font-size:15.5px}.item .body{padding-left:18px}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><canvas id="fx"></canvas></div>
+<main class="page">
+  <header class="top">
+    <p class="eyebrow">Master Program</p>
+    <h1>Tita Mina’s</h1>
+    <p class="age">60th Birthday</p>
+    <p class="when">Saturday · December 19, 2026 · 12 – 4 PM</p>
+  </header>
+  <div class="mc"><p class="label">Masters of Ceremony</p><p class="who">Emeliz &amp; Romina</p></div>
+  <p class="setup"><span>Setups</span> 9:00 AM – 12:00 NN</p>
+  <div class="rule" aria-hidden="true"></div>
+  <section class="part"><header class="part-head"><span class="part-no">Part 1</span><h2>Opening, Tributes &amp; Games</h2><p class="part-time">12:00 PM – 2:00 PM</p></header><ol class="timeline"><li class="item"><time><b>12:00</b><small>PM</small></time><div class="body"><h3>Guest Arrival &amp; Registration</h3><p class="note">12:00 – 12:30 PM. Registration welcomes guests, serves pica-pica, and opens the photo booth.</p></div></li><li class="item"><time><b>12:30</b><small>PM</small></time><div class="body"><h3>Welcoming of Guests</h3><p class="by">Emcee</p></div></li><li class="item key"><time><b>12:35</b><small>PM</small></time><div class="body"><h3>Grand Entrance of Celebrant</h3><p class="by">Myrna Sayo</p></div></li><li class="item"><time><b>12:40</b><small>PM</small></time><div class="body"><h3>Opening Prayer</h3><p class="by">Ellaine Claronino</p></div></li><li class="item"><time><b>12:45</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 1 (Trivia)</h3><ol class="qs"><li><b>Q1</b><span>Ano ang unang work ni Tita Mina?</span></li><li><b>Q2</b><span>Ilang taon si Tita Mina nung first work niya?</span></li></ol></div></li><li class="item"><time><b>12:55</b><small>PM</small></time><div class="body"><h3>6 Gifts</h3><ul class="names"><li>Camille De Guzman</li><li>Teresita Ceriola</li><li>Mikaela Mallari</li><li>Sarah Sanchez</li><li>Charisse Gersalina</li><li>Cynthia DelaCruz</li></ul><p class="note">(Adlib)</p></div></li><li class="item"><time><b>1:10</b><small>PM</small></time><div class="body"><h3>6 Wishes</h3><ul class="names"><li>Mariz Carillo</li><li>MaryAnn Go</li><li>Ester Claronino</li><li>Edith Sta. Maria</li><li>Tess Garcia</li><li>Jennifer Sayo</li></ul></div></li><li class="item"><time><b>1:25</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 2 (Trivia)</h3><ol class="qs"><li><b>Q3</b><span>Ilang taon na siya nagwo-work sa Saudi?</span></li><li><b>Q4</b><span>Anong taon siya unang lumabas ng bansa?</span></li></ol></div></li><li class="item"><time><b>1:30</b><small>PM</small></time><div class="body"><h3>6 Roses</h3><ul class="names"><li>Ricardo Sayo</li><li>ER Emerson De Guzman</li><li>Ian Taguinod</li><li>Erick De Guzman</li><li>Andrei Taguinod</li><li>Jace Harris Sayo</li></ul></div></li><li class="item"><time><b>1:45</b><small>PM</small></time><div class="body"><h3>Icebreaker · Table Game</h3></div></li></ol></section>
+  <div class="rule" aria-hidden="true"></div>
+  <section class="part"><header class="part-head"><span class="part-no">Part 2</span><h2>Dinner, AVP &amp; Video Greetings</h2><p class="part-time">2:00 PM – 3:00 PM</p></header><ol class="timeline"><li class="item"><time><b>2:00</b><small>PM</small></time><div class="body"><h3>Grace Before Meals &amp; Dinner Service Starts</h3></div></li><li class="item"><time><b>2:10</b><small>PM</small></time><div class="body"><h3>AVP &amp; Video Greetings</h3><p class="note">While eating.</p></div></li><li class="item"><time><b>2:45</b><small>PM</small></time><div class="body"><h3>Photoshoot</h3><p class="note">Per table / per family.</p></div></li><li class="item"><time><b>2:55</b><small>PM</small></time><div class="body"><h3>Zia &amp; EM Performance</h3></div></li></ol></section>
+  <div class="rule" aria-hidden="true"></div>
+  <section class="part"><header class="part-head"><span class="part-no">Part 3</span><h2>Finale, Tributes, Toast &amp; Cake Cutting</h2><p class="part-time">3:00 PM – 4:00 PM</p></header><ol class="timeline"><li class="item"><time><b>3:00</b><small>PM</small></time><div class="body"><h3>6 Letters of Love &amp; Thanks</h3><ul class="names"><li>Reiko Lianne Sayo (Voice Recording)</li><li>Elliza Mae Taguinod</li><li>Romina Meridel Sayo</li><li>Emeliz Mae De Guzman</li><li>Amiel Taguinod</li><li>Erika Meliz De Guzman</li></ul></div></li><li class="item key"><time><b>3:15</b><small>PM</small></time><div class="body"><h3>Birthday Song, Candle Blowing</h3></div></li><li class="item"><time><b>3:25</b><small>PM</small></time><div class="body"><h3>6 Toasts</h3><ul class="names"><li>Jenrick Louise Sayo (Video)</li><li>JR Ericson De Guzman (Video)</li><li>Derick Mendoza</li><li>Criz Carillo</li><li>Jun Bautista</li><li>Winnie Carillo</li></ul></div></li><li class="item"><time><b>3:40</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 3 (Trivia)</h3><ol class="qs"><li><b>Q5</b><span>Ilan araw ng buhay si Tita Mina ngayon?</span></li><li><b>Q6</b><span>Ilan lahat ang apo ni Tita Mina sa pamangkin?</span></li></ol></div></li><li class="item"><time><b>3:45</b><small>PM</small></time><div class="body"><h3>Siblings’ Greetings of Love &amp; Gratitude</h3><p class="note">And Auntie Sineng’s greetings.</p></div></li><li class="item key"><time><b>3:55</b><small>PM</small></time><div class="body"><h3>Celebrant’s Speech</h3></div></li><li class="item"><time><b>4:00</b><small>PM</small></time><div class="body"><h3>Egress</h3></div></li></ol></section>
+</main>
+<script>
+(function(){
+  var c=document.getElementById('fx'); if(!c||!c.getContext) return; var g=c.getContext('2d');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COL=[[246,214,140],[246,214,140],[230,192,120],[255,236,190],[226,52,66],[255,120,120]];
+  var w,h,dpr,dots=[],bok=[];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function sprite(rgb,stops){var s=document.createElement('canvas');s.width=s.height=64;var x=s.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
+    stops.forEach(function(p){gr.addColorStop(p[0],'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+','+p[1]+')')});x.fillStyle=gr;x.fillRect(0,0,64,64);return s}
+  var dotS=COL.map(function(r){return sprite(r,[[0,.9],[.3,.5],[1,0]])});
+  var bokS=COL.map(function(r){return sprite(r,[[0,.45],[.5,.5],[.8,.3],[1,0]])});
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=c.width=Math.round(innerWidth*dpr);h=c.height=Math.round(innerHeight*dpr)}
+  function seed(){dots=[];bok=[];
+    for(var i=0;i<110;i++){var side=Math.random()<.7;dots.push({x:side?(Math.random()<.5?rnd(0,.22):rnd(.78,1)):Math.random(),y:Math.random(),r:rnd(1,2.6),a:rnd(.18,.55),s:rnd(.6,2.2),p:rnd(0,6.28),ci:(Math.random()*COL.length)|0,dx:rnd(.002,.008),dy:rnd(.002,.01)})}
+    var B=[[.05,.12,70],[.95,.3,90],[.08,.55,40],[.92,.78,64],[.5,.96,80],[.3,.04,34],[.78,.5,26]];
+    B.forEach(function(b){bok.push({x:b[0],y:b[1],d:b[2],a:rnd(.25,.45),s:rnd(.4,1),p:rnd(0,6.28),ci:[0,2,4,5][(Math.random()*4)|0]})})}
+  function frame(t){
+    g.clearRect(0,0,w,h); g.globalCompositeOperation='lighter';
+    bok.forEach(function(k){var x=(k.x+Math.sin(t*.00018*k.s+k.p)*.02)*w,y=(k.y+Math.cos(t*.00014*k.s+k.p)*.025)*h,s=k.d*dpr;
+      g.globalAlpha=k.a*(.65+.35*Math.sin(t*.0004*k.s+k.p));g.drawImage(bokS[k.ci],x-s/2,y-s/2,s,s)});
+    dots.forEach(function(d){var tw=.3+.7*(.5+.5*Math.sin(t*.001*d.s+d.p)),x=(d.x+Math.sin(t*.0003*d.s+d.p)*d.dx)*w,y=(d.y+Math.cos(t*.00025*d.s+d.p)*d.dy)*h,s=d.r*dpr*2.4;
+      g.globalAlpha=Math.min(1,d.a*tw);g.drawImage(dotS[d.ci],x-s/2,y-s/2,s,s)});
+    g.globalAlpha=1;g.globalCompositeOperation='source-over';
+    if(!still) requestAnimationFrame(frame);
+  }
+  size();seed();frame(0);
+  addEventListener('resize',function(){size();seed();if(still)frame(0)});
+  if(!still) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
