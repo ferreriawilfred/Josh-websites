@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tita Mina’s Master Program</title><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet"><style>
+@page{size:A4;margin:0}
+:root{--ink:#080203;--wine:#4a0812;--ruby:#8a1224;--ivory:#fbf7ec;--gold:#e6c078;--gold-hi:#f6e3a1;--gold-deep:#c99a45;
+ --script:"Dancing Script","Snell Roundhand",cursive;--sans:"Montserrat","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#1b1b1b}
+.sheet{position:relative;width:210mm;height:297mm;overflow:hidden;margin:0 auto;color:var(--ivory);font:500 var(--fs,11px)/1.4 var(--sans);
+ background:radial-gradient(ellipse at 50% 14%,var(--ruby) 0%,var(--wine) 52%,#120306 100%);padding:12mm 12mm 10mm;display:flex;flex-direction:column;gap:3.2mm;break-after:page}
+.sheet:last-child{break-after:auto}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.sheet>*:not(canvas){position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8mm;padding-bottom:3mm;border-bottom:1px solid rgba(230,192,120,.55)}
+.ttl{display:flex;flex-direction:column;gap:.5em}
+.eyebrow{margin:0;font:600 .8em/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 4.9em/.95 var(--script);color:var(--ivory);text-shadow:0 0 14px rgba(230,192,120,.3)}
+.age{margin:0;font:600 .95em/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.info{display:flex;flex-direction:column;align-items:flex-end;gap:.8em;text-align:right}
+.when{margin:0;font:600 .8em/1.55 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mc{padding:.6em 1em;border:1px solid rgba(230,192,120,.5);background:rgba(0,0,0,.25);text-align:center}
+.mc .label{margin:0;font:600 .66em/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.mc .who{margin:.35em 0 0;font:700 1.9em/1.05 var(--script)}
+.setup{margin:0;font:500 .78em/1.3 var(--sans);opacity:.75}
+.setup span{font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-right:.4em}
+.mini{display:flex;justify-content:space-between;font:600 .72em/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding-bottom:2.4mm;border-bottom:1px solid rgba(230,192,120,.5)}
+.flow{column-gap:9mm;flex:1;min-height:0}
+.part{break-inside:auto;margin-bottom:5mm}
+.part-head{display:flex;align-items:center;gap:.8em;margin-bottom:2.2mm;break-after:avoid}
+.part-no{flex:none;white-space:nowrap;font:700 2.5em/1 var(--script);color:var(--ivory);text-shadow:0 0 12px rgba(230,192,120,.3)}
+.part-head h2{margin:0;font:700 .84em/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.part-time{margin:.2em 0 0;font:600 .74em/1 var(--sans);letter-spacing:.12em}
+.timeline{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:4.1em minmax(0,1fr);break-inside:avoid}
+.item time{text-align:right;padding-right:1.2em;font:700 1.12em/1.1 var(--sans);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.item time small{display:block;margin-top:.25em;font:600 .6em/1 var(--sans);letter-spacing:.2em;color:var(--ivory)}
+.item .body{position:relative;padding:0 0 1.05em 1.2em;border-left:1px solid rgba(230,192,120,.55);min-width:0}
+.item .body::before{content:"";position:absolute;left:-.36em;top:.2em;width:.62em;height:.62em;background:var(--gold);transform:rotate(45deg)}
+.item h3{margin:0;font:600 1em/1.3 var(--sans)}
+.item .by{margin:.25em 0 0;font:500 .92em/1.35 var(--sans);color:var(--gold-hi)}
+.item .note{margin:.25em 0 0;font:500 .82em/1.4 var(--sans);opacity:.8}
+.item.key h3{color:var(--gold-hi);font-size:1.06em}
+.item.key .body::before{width:.85em;height:.85em;left:-.46em;box-shadow:0 0 8px rgba(246,227,161,.7)}
+.names{list-style:none;margin:.5em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
+.names li{padding:.2em .65em;border:1px solid rgba(230,192,120,.5);border-radius:99px;background:rgba(0,0,0,.28);font:500 .84em/1.3 var(--sans)}
+.qs{list-style:none;margin:.5em 0 0;padding:0}
+.qs li{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:.4em;padding:.4em 0;border-top:1px solid rgba(230,192,120,.3);font:500 .86em/1.4 var(--sans)}
+.qs li:last-child{border-bottom:1px solid rgba(230,192,120,.3)}
+.qs b{font:700 .9em/1.5 var(--sans);letter-spacing:.08em;color:var(--gold)}
+.sheet{padding:10mm 11mm 8mm!important;gap:2.4mm!important}h1{font-size:4.2em!important}.top{padding-bottom:2mm!important}.part{margin-bottom:4mm!important}</style></head><body><section class="sheet" style="--fs:17.5px"><canvas></canvas><header class="top"><div class="ttl"><p class="eyebrow">Master Program</p><h1>Tita Mina’s</h1><p class="age">60th Birthday</p></div>
+<div class="info"><p class="when">Saturday · December 19, 2026<br>12 – 4 PM</p><div class="mc"><p class="label">Masters of Ceremony</p><p class="who">Emeliz &amp; Romina</p></div><p class="setup"><span>Setups</span> 9:00 AM – 12:00 NN</p></div></header><div class="flow" style="column-count:1"><section class="part"><header class="part-head"><span class="part-no">Part 1</span><div><h2>Opening, Tributes &amp; Games</h2><p class="part-time">12:00 PM – 2:00 PM</p></div></header><ol class="timeline"><li class="item"><time><b>12:00</b><small>PM</small></time><div class="body"><h3>Guest Arrival &amp; Registration</h3><p class="note">12:00 – 12:30 PM. Registration welcomes guests, serves pica-pica, and opens the photo booth.</p></div></li><li class="item"><time><b>12:30</b><small>PM</small></time><div class="body"><h3>Welcoming of Guests</h3><p class="by">Emcee</p></div></li><li class="item key"><time><b>12:35</b><small>PM</small></time><div class="body"><h3>Grand Entrance of Celebrant</h3><p class="by">Myrna Sayo</p></div></li><li class="item"><time><b>12:40</b><small>PM</small></time><div class="body"><h3>Opening Prayer</h3><p class="by">Ellaine Claronino</p></div></li><li class="item"><time><b>12:45</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 1 (Trivia)</h3><ol class="qs"><li><b>Q1</b><span>Ano ang unang work ni Tita Mina?</span></li><li><b>Q2</b><span>Ilang taon si Tita Mina nung first work niya?</span></li></ol></div></li><li class="item"><time><b>12:55</b><small>PM</small></time><div class="body"><h3>6 Gifts</h3><ul class="names"><li>Camille De Guzman</li><li>Teresita Ceriola</li><li>Mikaela Mallari</li><li>Sarah Sanchez</li><li>Charisse Gersalina</li><li>Cynthia DelaCruz</li></ul><p class="note">(Adlib)</p></div></li><li class="item"><time><b>1:10</b><small>PM</small></time><div class="body"><h3>6 Wishes</h3><ul class="names"><li>Mariz Carillo</li><li>MaryAnn Go</li><li>Ester Claronino</li><li>Edith Sta. Maria</li><li>Tess Garcia</li><li>Jennifer Sayo</li></ul></div></li><li class="item"><time><b>1:25</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 2 (Trivia)</h3><ol class="qs"><li><b>Q3</b><span>Ilang taon na siya nagwo-work sa Saudi?</span></li><li><b>Q4</b><span>Anong taon siya unang lumabas ng bansa?</span></li></ol></div></li></ol></section></div></section><section class="sheet" style="--fs:17.5px"><canvas></canvas><header class="mini"><span>Tita Mina’s 60th Birthday</span><span>Master Program</span></header><div class="flow" style="column-count:2"><section class="part"><header class="part-head"><span class="part-no">Part 1</span><div><h2>Opening, Tributes &amp; Games</h2><p class="part-time">continued</p></div></header><ol class="timeline"><li class="item"><time><b>1:30</b><small>PM</small></time><div class="body"><h3>6 Roses</h3><ul class="names"><li>Ricardo Sayo</li><li>ER Emerson De Guzman</li><li>Ian Taguinod</li><li>Erick De Guzman</li><li>Andrei Taguinod</li><li>Jace Harris Sayo</li></ul></div></li><li class="item"><time><b>1:45</b><small>PM</small></time><div class="body"><h3>Icebreaker · Table Game</h3></div></li></ol></section><section class="part"><header class="part-head"><span class="part-no">Part 2</span><div><h2>Dinner, AVP &amp; Video Greetings</h2><p class="part-time">2:00 PM – 3:00 PM</p></div></header><ol class="timeline"><li class="item"><time><b>2:00</b><small>PM</small></time><div class="body"><h3>Grace Before Meals &amp; Dinner Service Starts</h3></div></li><li class="item"><time><b>2:10</b><small>PM</small></time><div class="body"><h3>AVP &amp; Video Greetings</h3><p class="note">While eating.</p></div></li><li class="item"><time><b>2:45</b><small>PM</small></time><div class="body"><h3>Photoshoot</h3><p class="note">Per table / per family.</p></div></li><li class="item"><time><b>2:55</b><small>PM</small></time><div class="body"><h3>Zia &amp; EM Performance</h3></div></li></ol></section><section class="part"><header class="part-head"><span class="part-no">Part 3</span><div><h2>Finale, Tributes, Toast &amp; Cake Cutting</h2><p class="part-time">3:00 PM – 4:00 PM</p></div></header><ol class="timeline"><li class="item"><time><b>3:00</b><small>PM</small></time><div class="body"><h3>6 Letters of Love &amp; Thanks</h3><ul class="names"><li>Reiko Lianne Sayo (Voice Recording)</li><li>Elliza Mae Taguinod</li><li>Romina Meridel Sayo</li><li>Emeliz Mae De Guzman</li><li>Amiel Taguinod</li><li>Erika Meliz De Guzman</li></ul></div></li><li class="item key"><time><b>3:15</b><small>PM</small></time><div class="body"><h3>Birthday Song, Candle Blowing</h3></div></li><li class="item"><time><b>3:25</b><small>PM</small></time><div class="body"><h3>6 Toasts</h3><ul class="names"><li>Jenrick Louise Sayo (Video)</li><li>JR Ericson De Guzman (Video)</li><li>Derick Mendoza</li><li>Criz Carillo</li><li>Jun Bautista</li><li>Winnie Carillo</li></ul></div></li><li class="item"><time><b>3:40</b><small>PM</small></time><div class="body"><h3>Icebreaker · Round 3 (Trivia)</h3><ol class="qs"><li><b>Q5</b><span>Ilan araw ng buhay si Tita Mina ngayon?</span></li><li><b>Q6</b><span>Ilan lahat ang apo ni Tita Mina sa pamangkin?</span></li></ol></div></li><li class="item"><time><b>3:45</b><small>PM</small></time><div class="body"><h3>Siblings’ Greetings of Love &amp; Gratitude</h3><p class="note">And Auntie Sineng’s greetings.</p></div></li><li class="item key"><time><b>3:55</b><small>PM</small></time><div class="body"><h3>Celebrant’s Speech</h3></div></li><li class="item"><time><b>4:00</b><small>PM</small></time><div class="body"><h3>Egress</h3></div></li></ol></section></div></section><script>
+(function(){
+ var COL=[[246,214,140],[246,214,140],[230,192,120],[255,236,190],[226,52,66],[255,120,120]];
+ var seed=7;function R(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ function rnd(a,b){return a+R()*(b-a)}
+ function sprite(rgb,st){var s=document.createElement('canvas');s.width=s.height=64;var x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);st.forEach(function(p){g.addColorStop(p[0],'rgba('+rgb.join(',')+','+p[1]+')')});x.fillStyle=g;x.fillRect(0,0,64,64);return s}
+ var dS=COL.map(function(r){return sprite(r,[[0,.9],[.3,.5],[1,0]])}),bS=COL.map(function(r){return sprite(r,[[0,.45],[.5,.5],[.8,.3],[1,0]])});
+ document.querySelectorAll('.sheet canvas').forEach(function(c){
+  var W=c.width=1240,H=c.height=1754,g=c.getContext('2d');g.globalCompositeOperation='lighter';
+  var B=[[.03,.06,360],[.97,.2,440],[.04,.5,260],[.96,.72,380],[.5,1.0,420],[.25,.02,200],[.9,.97,300],[.06,.92,320]];
+  B.forEach(function(b){g.globalAlpha=rnd(.18,.34);var s=b[2];g.drawImage(bS[[0,2,4,5][(R()*4)|0]],b[0]*W-s/2,b[1]*H-s/2,s,s)});
+  for(var i=0;i<420;i++){var side=R()<.75;var x=side?(R()<.5?rnd(0,.16):rnd(.84,1)):R();var y=R(),s=rnd(5,15);g.globalAlpha=rnd(.15,.6);g.drawImage(dS[(R()*COL.length)|0],x*W-s/2,y*H-s/2,s,s)}
+ });
+})();
+</script></body></html>
